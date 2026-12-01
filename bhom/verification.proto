@@ -24,7 +24,7 @@ message Formula {
   // a == 'StringValueA' or (a == 'StringValueB' and b == 'StringValueC')
   // if a == 0: 'zero', else if a == 1: 'one', else if a == 2: 'two', else: 'not supported'
   // if a == b and a == c: 'all values equal', else: 'values not equal'
-  string equation = 10 [(.bhom.field_info).property = "Equation"];
+  optional string equation = 10 [(.bhom.field_info).property = "Equation"];
   // Tolerance to be applied when evaluating the formula.
   google.protobuf.Any tolerance = 11 [(.bhom.field_info).property = "Tolerance"];
 }
@@ -148,7 +148,7 @@ message PropertyValueSource {
   // - CustomData for key matching PropertyName (only for IBHoMObjects)
   // - Fragment with type name matching PropertyName (only for IBHoMObjects)
   // - Parameterless extension method with name matching PropertyName
-  string property_name = 10 [(.bhom.field_info).property = "PropertyName"];
+  optional string property_name = 10 [(.bhom.field_info).property = "PropertyName"];
 }
 
 message ValueCondition {
@@ -235,13 +235,13 @@ message LogicalCollectionConditionReportingConfig {
 message NumberConditionReportingConfig {
   option (.bhom.message_info).csharp_type = "BH.oM.Verification.Reporting.NumberConditionReportingConfig";
   // Text to be used as a label for units expressing the extracted value.
-  string unit_label = 10 [(.bhom.field_info).property = "UnitLabel"];
+  optional string unit_label = 10 [(.bhom.field_info).property = "UnitLabel"];
   // Multiplier to be applied to the extracted value prior to reporting.
   double value_multiplier = 11 [(.bhom.field_info).property = "ValueMultiplier"];
   // Rounding accuracy to be used when reporting the extracted value.
   double rounding_accuracy = 12 [(.bhom.field_info).property = "RoundingAccuracy"];
   // Override text to be used as a label for value source.
-  string value_source_label_override = 13 [(.bhom.field_info).property = "ValueSourceLabelOverride"];
+  optional string value_source_label_override = 13 [(.bhom.field_info).property = "ValueSourceLabelOverride"];
 }
 
 // Config object containing settings for reporting results of checks against logical conditions with a single nested condition.
@@ -255,7 +255,7 @@ message SingleLogicalConditionReportingConfig {
 message ValueConditionReportingConfig {
   option (.bhom.message_info).csharp_type = "BH.oM.Verification.Reporting.ValueConditionReportingConfig";
   // Override text to be used as a label for value source.
-  string value_source_label_override = 10 [(.bhom.field_info).property = "ValueSourceLabelOverride"];
+  optional string value_source_label_override = 10 [(.bhom.field_info).property = "ValueSourceLabelOverride"];
 }
 
 // Top interface for all kinds of Requirements.
@@ -271,18 +271,18 @@ message IRequirement {
 message Requirement {
   option (.bhom.message_info).csharp_type = "BH.oM.Verification.Requirements.Requirement";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // Human readable identifier to reference the Requirement.
-  string clause = 10 [(.bhom.field_info).property = "Clause"];
+  optional string clause = 10 [(.bhom.field_info).property = "Clause"];
   // Source material for this Requirement. E.g. Codes, best practices, guidelines, etc.
   .bhom.data.Source source = 11 [(.bhom.field_info).property = "Source"];
   // Any additional notes.
-  string comment = 12 [(.bhom.field_info).property = "Comment"];
+  optional string comment = 12 [(.bhom.field_info).property = "Comment"];
   // General, human-readable message explaining what does the failure mean to the user.
-  string failure_message = 13 [(.bhom.field_info).property = "FailureMessage"];
+  optional string failure_message = 13 [(.bhom.field_info).property = "FailureMessage"];
   // Severity of Requirement failure, originating from the concept that not all conditions are necessarily errors.
   FailureSeverity severity = 14 [(.bhom.field_info).property = "Severity"];
   // Condition to be met for an object to pass a Requirement.
@@ -385,14 +385,14 @@ message ValueConditionResult {
 message Specification {
   option (.bhom.message_info).csharp_type = "BH.oM.Verification.Specifications.Specification";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // Human readable identifier to reference the Specification.
-  string clause = 10 [(.bhom.field_info).property = "Clause"];
+  optional string clause = 10 [(.bhom.field_info).property = "Clause"];
   // Description of the Specification.
-  string description = 11 [(.bhom.field_info).property = "Description"];
+  optional string description = 11 [(.bhom.field_info).property = "Description"];
   // Object describing how to extract the objects to be verify against Requirements.
   IExtraction extraction = 12 [(.bhom.field_info).property = "Extraction"];
   // A collection of objects, each containing an atomic check together with reporting config and metadata.

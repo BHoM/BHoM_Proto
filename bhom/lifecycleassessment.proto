@@ -11,7 +11,7 @@ import "google/protobuf/any.proto";
 message BuildingBenchmarkingData {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.BuildingBenchmarkingData";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -23,7 +23,7 @@ message BuildingBenchmarkingData {
 message GlobalEmissionFactors {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.Configs.GlobalEmissionFactors";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -41,7 +41,7 @@ message GlobalEmissionFactors {
 message IStructEEvaluationConfig {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.Configs.IStructEEvaluationConfig";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -79,25 +79,25 @@ enum TransportMethodology {
 message AdditionalEPDData {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.Fragments.AdditionalEPDData";
   // Brief summary of the EPD from the data source.
-  string description = 10 [(.bhom.field_info).property = "Description"];
+  optional string description = 10 [(.bhom.field_info).property = "Description"];
   // Description of the material's treatment after its useful life.
-  string end_of_life_treatment = 11 [(.bhom.field_info).property = "EndOfLifeTreatment"];
+  optional string end_of_life_treatment = 11 [(.bhom.field_info).property = "EndOfLifeTreatment"];
   // Unique identifier of the EPD from the source of the information.
-  string id = 12 [(.bhom.field_info).property = "Id"];
+  optional string id = 12 [(.bhom.field_info).property = "Id"];
   // Industry Standards referenced in creating the product.
   repeated string industry_standards = 13 [(.bhom.field_info).property = "IndustryStandards"];
   // Jurisdiction within which the sector based product EPD originates.
-  string jurisdiction = 14 [(.bhom.field_info).property = "Jurisdiction"];
+  optional string jurisdiction = 14 [(.bhom.field_info).property = "Jurisdiction"];
   // The period of useful life of the product measured in years.
   int32 life_span = 15 [(.bhom.field_info).property = "LifeSpan"];
   // Manufacturer name responsible for the product being documented.
-  string manufacturer = 16 [(.bhom.field_info).property = "Manufacturer"];
+  optional string manufacturer = 16 [(.bhom.field_info).property = "Manufacturer"];
   // Manufacturing facility name within which the product was created.
-  string plant_name = 17 [(.bhom.field_info).property = "PlantName"];
+  optional string plant_name = 17 [(.bhom.field_info).property = "PlantName"];
   // Postal Code within which the product was created.
   int32 postal_code = 18 [(.bhom.field_info).property = "PostalCode"];
   // Publisher responsible for recording and presenting all EPD information.
-  string publisher = 19 [(.bhom.field_info).property = "Publisher"];
+  optional string publisher = 19 [(.bhom.field_info).property = "Publisher"];
   // Year in which the EPD was created. Default set to the current year, please override if creating an EPD from legacy information.
   int32 reference_year = 20 [(.bhom.field_info).property = "ReferenceYear"];
 }
@@ -125,12 +125,12 @@ enum GravityStructuralMaterial {
 message HealthProductDeclaration {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.HealthProductDeclaration";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
-  string master_format = 10 [(.bhom.field_info).property = "MasterFormat"];
-  string uniformats = 11 [(.bhom.field_info).property = "Uniformats"];
+  optional string master_format = 10 [(.bhom.field_info).property = "MasterFormat"];
+  optional string uniformats = 11 [(.bhom.field_info).property = "Uniformats"];
   double cancer_orange = 12 [(.bhom.field_info).property = "CancerOrange"];
   double developmental_orange = 13 [(.bhom.field_info).property = "DevelopmentalOrange"];
   double endocrine_orange = 14 [(.bhom.field_info).property = "EndocrineOrange"];
@@ -177,7 +177,7 @@ enum LevelOfDevelopment {
 message LifeCycleAssessmentScope {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.LifeCycleAssessmentScope";
   // Additional notes should convey project design constraints (eg design for seismic activity) that could affect the overall embodied carbon.
-  string additional_notes = 10 [(.bhom.field_info).property = "AdditionalNotes"];
+  optional string additional_notes = 10 [(.bhom.field_info).property = "AdditionalNotes"];
   // Biogenic Carbon is a true/false that indicates that the project contains materials that originated from a biological source (trees, soil), these materials have the ability sequester/store carbon.
   bool biogenic_carbon = 11 [(.bhom.field_info).property = "BiogenicCarbon"];
   // The assumed lifespan of the building being evaluated.  These values are for categorisation purposes only and will not effect the overall results.
@@ -187,7 +187,7 @@ message LifeCycleAssessmentScope {
   // Identifies the overall construction scope for the project. Set True if Renovation exists within your project.
   bool construction_scope_renovation = 14 [(.bhom.field_info).property = "ConstructionScopeRenovation"];
   // The Contact Name denotes the person/people who performed the LCA study.
-  string contact_name = 15 [(.bhom.field_info).property = "ContactName"];
+  optional string contact_name = 15 [(.bhom.field_info).property = "ContactName"];
   // The primary structural system providing gravity support for the building.
   GravityStructuralMaterial gravity_structural_material = 16 [(.bhom.field_info).property = "GravityStructuralMaterial"];
   // The primary structural system providing lateral support for the building.
@@ -199,7 +199,7 @@ message LifeCycleAssessmentScope {
   // A general classification of the buildings primary function. This value is for categorisation purposes only and will not effect the overall results.
   ProjectType project_type = 20 [(.bhom.field_info).property = "ProjectType"];
   // The Project Name denotes the name of the project for reporting purposes.
-  string project_name = 21 [(.bhom.field_info).property = "ProjectName"];
+  optional string project_name = 21 [(.bhom.field_info).property = "ProjectName"];
   // The Project Area (m2) denotes the more precise project area which will allow assessment of kgCO2eq/m2 metrics.
   double project_area = 22 [(.bhom.field_info).property = "ProjectArea"];  // [Area, m²]
   // Seismic Design Category is a classification assigned to a structure based on it's occupancy category, and the severity of the design earthquake ground motion. These categories are currently in reference to ASCE 7-05.
@@ -221,7 +221,7 @@ message AbioticDepletionFossilResourcesFactor {
 message AbioticDepletionFossilResourcesMetric {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.AbioticDepletionFossilResourcesMetric";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -240,7 +240,7 @@ message AbioticDepletionMineralsAndMetalsFactor {
 message AbioticDepletionMineralsAndMetalsMetric {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.AbioticDepletionMineralsAndMetalsMetric";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -259,7 +259,7 @@ message AcidificationFactor {
 message AcidificationMetric {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.AcidificationMetric";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -278,7 +278,7 @@ message ClimateChangeBiogenicFactor {
 message ClimateChangeBiogenicMetric {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.ClimateChangeBiogenicMetric";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -299,7 +299,7 @@ message ClimateChangeFossilFactor {
 message ClimateChangeFossilMetric {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.ClimateChangeFossilMetric";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -318,7 +318,7 @@ message ClimateChangeLandUseFactor {
 message ClimateChangeLandUseMetric {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.ClimateChangeLandUseMetric";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -337,7 +337,7 @@ message ClimateChangeTotalFactor {
 message ClimateChangeTotalMetric {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.ClimateChangeTotalMetric";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -356,7 +356,7 @@ message ClimateChangeTotalNoBiogenicFactor {
 message ClimateChangeTotalNoBiogenicMetric {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.ClimateChangeTotalNoBiogenicMetric";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -369,7 +369,7 @@ message ClimateChangeTotalNoBiogenicMetric {
 message CombinedLifeCycleAssessmentFactors {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.CombinedLifeCycleAssessmentFactors";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -389,7 +389,7 @@ message CombinedLifeCycleAssessmentFactors {
 message ConstructionActivities {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.Construction.ConstructionActivities";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -403,7 +403,7 @@ message ConstructionActivities {
 message ConstructionWasteEmissions {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.Construction.ConstructionWasteEmissions";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -418,7 +418,7 @@ message ConstructionWasteEmissions {
 message PreConstructionDemolition {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.Construction.PreConstructionDemolition";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -433,7 +433,7 @@ message WasteRate {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.Construction.WasteRate";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // The name of the material to which the waste rate applies.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -446,7 +446,7 @@ message EndOfLifeRouteDistribution {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.EndOfLife.EndOfLifeRouteDistribution";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // Name of the scenario or material wo which this corresponds.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -465,7 +465,7 @@ message FossilWasteFactor {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.EndOfLife.FossilWasteFactor";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // Name of the scenario or material wo which this corresponds.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -477,7 +477,7 @@ message FossilWasteFactor {
 message WasteAndDisposalFactors {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.EndOfLife.WasteAndDisposalFactors";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -496,7 +496,7 @@ message WasteAndDisposalFactors {
 message EnvironmentalProductDeclaration {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.EnvironmentalProductDeclaration";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -523,7 +523,7 @@ message EutrophicationAquaticFreshwaterFactor {
 message EutrophicationAquaticFreshwaterMetric {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.EutrophicationAquaticFreshwaterMetric";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -542,7 +542,7 @@ message EutrophicationAquaticMarineFactor {
 message EutrophicationAquaticMarineMetric {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.EutrophicationAquaticMarineMetric";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -561,7 +561,7 @@ message EutrophicationCMLFactor {
 message EutrophicationCMLMetric {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.EutrophicationCMLMetric";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -580,7 +580,7 @@ message EutrophicationTRACIFactor {
 message EutrophicationTRACIMetric {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.EutrophicationTRACIMetric";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -599,7 +599,7 @@ message EutrophicationTerrestrialFactor {
 message EutrophicationTerrestrialMetric {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.EutrophicationTerrestrialMetric";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -670,7 +670,7 @@ message OzoneDepletionFactor {
 message OzoneDepletionMetric {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.OzoneDepletionMetric";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -689,7 +689,7 @@ message PhotochemicalOzoneCreationCMLFactor {
 message PhotochemicalOzoneCreationCMLMetric {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.PhotochemicalOzoneCreationCMLMetric";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -708,7 +708,7 @@ message PhotochemicalOzoneCreationFactor {
 message PhotochemicalOzoneCreationMetric {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.PhotochemicalOzoneCreationMetric";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -727,7 +727,7 @@ message PhotochemicalOzoneCreationTRACIFactor {
 message PhotochemicalOzoneCreationTRACIMetric {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.PhotochemicalOzoneCreationTRACIMetric";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -739,7 +739,7 @@ message PhotochemicalOzoneCreationTRACIMetric {
 message PrecomputedModuleValues {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.PrecomputedModuleValues";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -753,7 +753,7 @@ message PrecomputedModuleValues {
 message DistanceTransportModeScenario {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.Transport.DistanceTransportModeScenario";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -766,7 +766,7 @@ message FullTransportScenario {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.Transport.FullTransportScenario";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // Name identifying the type of typical transport scenario.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -789,7 +789,7 @@ message ITransportFactors {
 message SingleTransportModeImpact {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.Transport.SingleTransportModeImpact";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -806,7 +806,7 @@ message VehicleEmissions {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.Transport.VehicleEmissions";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // Name identifying the type of vehicle the emissions relate to.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -827,7 +827,7 @@ message WaterDeprivationFactor {
 message WaterDeprivationMetric {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.MaterialFragments.WaterDeprivationMetric";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -956,7 +956,7 @@ enum ObjectCategory {
 message ProjectLifeCycleAssessment {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.ProjectLifeCycleAssessment";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1016,9 +1016,9 @@ message AbioticDepletionFossilResourcesMaterialResult {
   // Resulting indicators per evaluated module.
   repeated ModuleToDoubleEntry indicators = 10 [(.bhom.field_info).property = "Indicators"];  // [Energy, J]
   // Name of the physical material evaluated.
-  string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
+  optional string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
   // Name of the Environmental Product Declaration evaluated.
-  string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
+  optional string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
 }
 
 // Result class for resulting Abiotic depletion - minerals & metals for a particular Element.
@@ -1042,9 +1042,9 @@ message AbioticDepletionMineralsAndMetalsMaterialResult {
   // Resulting indicators per evaluated module.
   repeated ModuleToDoubleEntry indicators = 10 [(.bhom.field_info).property = "Indicators"];  // [AbioticDepletionMineralsAndMetals, kg Sb eq]
   // Name of the physical material evaluated.
-  string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
+  optional string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
   // Name of the Environmental Product Declaration evaluated.
-  string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
+  optional string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
 }
 
 // Result class for resulting Acidification for a particular Element.
@@ -1068,9 +1068,9 @@ message AcidificationMaterialResult {
   // Resulting indicators per evaluated module.
   repeated ModuleToDoubleEntry indicators = 10 [(.bhom.field_info).property = "Indicators"];  // [Acidification, mol H+ eq]
   // Name of the physical material evaluated.
-  string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
+  optional string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
   // Name of the Environmental Product Declaration evaluated.
-  string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
+  optional string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
 }
 
 // Result class for resulting Climate change - biogenic for a particular Element.
@@ -1094,9 +1094,9 @@ message ClimateChangeBiogenicMaterialResult {
   // Resulting indicators per evaluated module.
   repeated ModuleToDoubleEntry indicators = 10 [(.bhom.field_info).property = "Indicators"];  // [ClimateChange, kg CO2 eq]
   // Name of the physical material evaluated.
-  string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
+  optional string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
   // Name of the Environmental Product Declaration evaluated.
-  string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
+  optional string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
 }
 
 // Result class for resulting Climate change - fossil for a particular Element.
@@ -1120,9 +1120,9 @@ message ClimateChangeFossilMaterialResult {
   // Resulting indicators per evaluated module.
   repeated ModuleToDoubleEntry indicators = 10 [(.bhom.field_info).property = "Indicators"];  // [ClimateChange, kg CO2 eq]
   // Name of the physical material evaluated.
-  string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
+  optional string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
   // Name of the Environmental Product Declaration evaluated.
-  string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
+  optional string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
 }
 
 // Result class for resulting Climate change - Land Use and Land Use Change for a particular Element.
@@ -1146,9 +1146,9 @@ message ClimateChangeLandUseMaterialResult {
   // Resulting indicators per evaluated module.
   repeated ModuleToDoubleEntry indicators = 10 [(.bhom.field_info).property = "Indicators"];  // [ClimateChange, kg CO2 eq]
   // Name of the physical material evaluated.
-  string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
+  optional string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
   // Name of the Environmental Product Declaration evaluated.
-  string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
+  optional string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
 }
 
 // Result class for resulting Climate change - total for a particular Element.
@@ -1172,9 +1172,9 @@ message ClimateChangeTotalMaterialResult {
   // Resulting indicators per evaluated module.
   repeated ModuleToDoubleEntry indicators = 10 [(.bhom.field_info).property = "Indicators"];  // [ClimateChange, kg CO2 eq]
   // Name of the physical material evaluated.
-  string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
+  optional string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
   // Name of the Environmental Product Declaration evaluated.
-  string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
+  optional string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
 }
 
 // Result class for resulting Climate change - total disregarding biogenic carbon for a particular Element.
@@ -1198,9 +1198,9 @@ message ClimateChangeTotalNoBiogenicMaterialResult {
   // Resulting indicators per evaluated module.
   repeated ModuleToDoubleEntry indicators = 10 [(.bhom.field_info).property = "Indicators"];  // [ClimateChange, kg CO2 eq]
   // Name of the physical material evaluated.
-  string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
+  optional string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
   // Name of the Environmental Product Declaration evaluated.
-  string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
+  optional string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
 }
 
 // Result class for resulting Eutrophication - aquatic freshwater for a particular Element.
@@ -1224,9 +1224,9 @@ message EutrophicationAquaticFreshwaterMaterialResult {
   // Resulting indicators per evaluated module.
   repeated ModuleToDoubleEntry indicators = 10 [(.bhom.field_info).property = "Indicators"];  // [EutrophicationAquaticFreshwater, kg P eq]
   // Name of the physical material evaluated.
-  string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
+  optional string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
   // Name of the Environmental Product Declaration evaluated.
-  string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
+  optional string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
 }
 
 // Result class for resulting Eutrophication - aquatic marine for a particular Element.
@@ -1250,9 +1250,9 @@ message EutrophicationAquaticMarineMaterialResult {
   // Resulting indicators per evaluated module.
   repeated ModuleToDoubleEntry indicators = 10 [(.bhom.field_info).property = "Indicators"];  // [EutrophicationAquaticMarine, kg N eq]
   // Name of the physical material evaluated.
-  string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
+  optional string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
   // Name of the Environmental Product Declaration evaluated.
-  string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
+  optional string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
 }
 
 // Result class for resulting Eutrophication (EN 15804+A1) for a particular Element.
@@ -1276,9 +1276,9 @@ message EutrophicationCMLMaterialResult {
   // Resulting indicators per evaluated module.
   repeated ModuleToDoubleEntry indicators = 10 [(.bhom.field_info).property = "Indicators"];  // [EutrophicationCML, kg [PO₄]³⁻ eq]
   // Name of the physical material evaluated.
-  string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
+  optional string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
   // Name of the Environmental Product Declaration evaluated.
-  string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
+  optional string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
 }
 
 // Result class for resulting Eutrophication (Version 1 North American standard) for a particular Element.
@@ -1302,9 +1302,9 @@ message EutrophicationTRACIMaterialResult {
   // Resulting indicators per evaluated module.
   repeated ModuleToDoubleEntry indicators = 10 [(.bhom.field_info).property = "Indicators"];  // [EutrophicationTRACI, kg N eq]
   // Name of the physical material evaluated.
-  string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
+  optional string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
   // Name of the Environmental Product Declaration evaluated.
-  string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
+  optional string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
 }
 
 // Result class for resulting Eutrophication - terrestrial for a particular Element.
@@ -1328,9 +1328,9 @@ message EutrophicationTerrestrialMaterialResult {
   // Resulting indicators per evaluated module.
   repeated ModuleToDoubleEntry indicators = 10 [(.bhom.field_info).property = "Indicators"];  // [EutrophicationTerrestrial, mol N eq]
   // Name of the physical material evaluated.
-  string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
+  optional string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
   // Name of the Environmental Product Declaration evaluated.
-  string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
+  optional string environmental_product_declaration_name = 12 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
 }
 
 // Result class for resulting Ozone depletion for a particular Element.
@@ -1352,9 +1352,9 @@ message OzoneDepletionElementResult {
 message OzoneDepletionMaterialResult {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.Results.OzoneDepletionMaterialResult";
   // Name of the physical material evaluated.
-  string material_name = 10 [(.bhom.field_info).property = "MaterialName"];
+  optional string material_name = 10 [(.bhom.field_info).property = "MaterialName"];
   // Name of the Environmental Product Declaration evaluated.
-  string environmental_product_declaration_name = 11 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
+  optional string environmental_product_declaration_name = 11 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
   // Resulting indicators per evaluated module.
   repeated ModuleToDoubleEntry indicators = 12 [(.bhom.field_info).property = "Indicators"];  // [OzoneDepletion, kg CFC11 eq]
 }
@@ -1378,9 +1378,9 @@ message PhotochemicalOzoneCreationCMLElementResult {
 message PhotochemicalOzoneCreationCMLMaterialResult {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.Results.PhotochemicalOzoneCreationCMLMaterialResult";
   // Name of the physical material evaluated.
-  string material_name = 10 [(.bhom.field_info).property = "MaterialName"];
+  optional string material_name = 10 [(.bhom.field_info).property = "MaterialName"];
   // Name of the Environmental Product Declaration evaluated.
-  string environmental_product_declaration_name = 11 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
+  optional string environmental_product_declaration_name = 11 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
   // Resulting indicators per evaluated module.
   repeated ModuleToDoubleEntry indicators = 12 [(.bhom.field_info).property = "Indicators"];  // [PhotochemicalOzoneCreationCML, kg C₂H₄ eq]
 }
@@ -1404,9 +1404,9 @@ message PhotochemicalOzoneCreationElementResult {
 message PhotochemicalOzoneCreationMaterialResult {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.Results.PhotochemicalOzoneCreationMaterialResult";
   // Name of the physical material evaluated.
-  string material_name = 10 [(.bhom.field_info).property = "MaterialName"];
+  optional string material_name = 10 [(.bhom.field_info).property = "MaterialName"];
   // Name of the Environmental Product Declaration evaluated.
-  string environmental_product_declaration_name = 11 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
+  optional string environmental_product_declaration_name = 11 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
   // Resulting indicators per evaluated module.
   repeated ModuleToDoubleEntry indicators = 12 [(.bhom.field_info).property = "Indicators"];  // [PhotochemicalOzoneCreation, kg NMVOC eq]
 }
@@ -1430,9 +1430,9 @@ message PhotochemicalOzoneCreationTRACIElementResult {
 message PhotochemicalOzoneCreationTRACIMaterialResult {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.Results.PhotochemicalOzoneCreationTRACIMaterialResult";
   // Name of the physical material evaluated.
-  string material_name = 10 [(.bhom.field_info).property = "MaterialName"];
+  optional string material_name = 10 [(.bhom.field_info).property = "MaterialName"];
   // Name of the Environmental Product Declaration evaluated.
-  string environmental_product_declaration_name = 11 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
+  optional string environmental_product_declaration_name = 11 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
   // Resulting indicators per evaluated module.
   repeated ModuleToDoubleEntry indicators = 12 [(.bhom.field_info).property = "Indicators"];  // [PhotochemicalOzoneCreationTRACI, kg O₃ eq]
 }
@@ -1456,9 +1456,9 @@ message WaterDeprivationElementResult {
 message WaterDeprivationMaterialResult {
   option (.bhom.message_info).csharp_type = "BH.oM.LifeCycleAssessment.Results.WaterDeprivationMaterialResult";
   // Name of the physical material evaluated.
-  string material_name = 10 [(.bhom.field_info).property = "MaterialName"];
+  optional string material_name = 10 [(.bhom.field_info).property = "MaterialName"];
   // Name of the Environmental Product Declaration evaluated.
-  string environmental_product_declaration_name = 11 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
+  optional string environmental_product_declaration_name = 11 [(.bhom.field_info).property = "EnvironmentalProductDeclarationName"];
   // Resulting indicators per evaluated module.
   repeated ModuleToDoubleEntry indicators = 12 [(.bhom.field_info).property = "Indicators"];  // [Volume, m³]
 }

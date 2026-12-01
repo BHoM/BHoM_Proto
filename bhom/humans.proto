@@ -137,29 +137,29 @@ message Spine {
 message Employee {
   option (.bhom.message_info).csharp_type = "BH.oM.Humans.Employee";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // Company the Employee works for.
-  string company = 10 [(.bhom.field_info).property = "Company"];
+  optional string company = 10 [(.bhom.field_info).property = "Company"];
   // Office assigned to the Employee.
-  string office = 11 [(.bhom.field_info).property = "Office"];
+  optional string office = 11 [(.bhom.field_info).property = "Office"];
   // Discipline the Employee works in.
-  string discipline = 12 [(.bhom.field_info).property = "Discipline"];
+  optional string discipline = 12 [(.bhom.field_info).property = "Discipline"];
   // Team the Employee belongs to.
-  string team = 13 [(.bhom.field_info).property = "Team"];
+  optional string team = 13 [(.bhom.field_info).property = "Team"];
   // Manager of the Employee.
   Employee manager = 14 [(.bhom.field_info).property = "Manager"];
   // Seniority of the Employee.
-  string grade = 15 [(.bhom.field_info).property = "Grade"];
+  optional string grade = 15 [(.bhom.field_info).property = "Grade"];
   // Company email of the Employee.
-  string email = 16 [(.bhom.field_info).property = "Email"];
+  optional string email = 16 [(.bhom.field_info).property = "Email"];
   // Company phone number of the Employee.
-  string phone = 17 [(.bhom.field_info).property = "Phone"];
-  string code_development_role = 18 [(.bhom.field_info).property = "CodeDevelopmentRole"];
+  optional string phone = 17 [(.bhom.field_info).property = "Phone"];
+  optional string code_development_role = 18 [(.bhom.field_info).property = "CodeDevelopmentRole"];
   // Business Unit the Employee is assigned to.
-  string business_unit = 19 [(.bhom.field_info).property = "BusinessUnit"];
+  optional string business_unit = 19 [(.bhom.field_info).property = "BusinessUnit"];
 }
 
 enum HandStateName {
@@ -174,7 +174,7 @@ enum HandStateName {
 message Human {
   option (.bhom.message_info).csharp_type = "BH.oM.Humans.Human";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -223,7 +223,7 @@ enum JointName {
 message Skeleton {
   option (.bhom.message_info).csharp_type = "BH.oM.Humans.Skeleton";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -253,7 +253,7 @@ message Skeleton {
 message Audience {
   option (.bhom.message_info).csharp_type = "BH.oM.Humans.ViewQuality.Audience";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -284,7 +284,7 @@ message Avalue {
 message AvalueSettings {
   option (.bhom.message_info).csharp_type = "BH.oM.Humans.ViewQuality.AvalueSettings";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -328,7 +328,7 @@ enum CvalueFocalMethodEnum {
 message CvalueSettings {
   option (.bhom.message_info).csharp_type = "BH.oM.Humans.ViewQuality.CvalueSettings";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -356,7 +356,7 @@ message Evalue {
 message EvalueSettings {
   option (.bhom.message_info).csharp_type = "BH.oM.Humans.ViewQuality.EvalueSettings";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -373,7 +373,7 @@ enum EvalueViewEnum {
 message EyePositionParameters {
   option (.bhom.message_info).csharp_type = "BH.oM.Humans.ViewQuality.EyePositionParameters";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -388,7 +388,7 @@ message EyePositionParameters {
 message Spectator {
   option (.bhom.message_info).csharp_type = "BH.oM.Humans.ViewQuality.Spectator";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue

@@ -79,6 +79,9 @@ namespace BH.Test.Proto
             if (value == null)
                 return;
 
+            if (type == typeof(string) && ProtoSchema.IsOptional(field))
+                force = true; // proto3 'optional': an explicitly set value is always written, even when empty.
+
             Type nullable = Nullable.GetUnderlyingType(type);
             if (nullable != null)
             {

@@ -13,12 +13,12 @@ message DeltaPayload {
   option (.bhom.message_info).csharp_type = "BH.oM.AECDeltas.DeltaPayload";
   string stream_id = 10 [(.bhom.field_info).property = "StreamID"];
   map<string, google.protobuf.Any> diff = 11 [(.bhom.field_info).property = "Diff"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
-  string revision_from = 12 [(.bhom.field_info).property = "RevisionFrom"];
-  string revision_to = 13 [(.bhom.field_info).property = "RevisionTo"];
+  optional string revision_from = 12 [(.bhom.field_info).property = "RevisionFrom"];
+  optional string revision_to = 13 [(.bhom.field_info).property = "RevisionTo"];
   int64 timestamp = 14 [(.bhom.field_info).property = "Timestamp"];
-  string signature = 15 [(.bhom.field_info).property = "Signature"];
-  string sender = 16 [(.bhom.field_info).property = "Sender"];
-  string comment = 17 [(.bhom.field_info).property = "Comment"];
+  optional string signature = 15 [(.bhom.field_info).property = "Signature"];
+  optional string sender = 16 [(.bhom.field_info).property = "Sender"];
+  optional string comment = 17 [(.bhom.field_info).property = "Comment"];
 }
 
 // Contains the Diff plus context information: parent Stream, Timestamp, etc.
@@ -35,8 +35,8 @@ message Delta {
   // In UTC ticks.
   int64 timestamp = 14 [(.bhom.field_info).property = "Timestamp"];
   // Any descriptive string identifying either the Author and/or the software used.
-  string author = 15 [(.bhom.field_info).property = "Author"];
-  string comment = 16 [(.bhom.field_info).property = "Comment"];
+  optional string author = 15 [(.bhom.field_info).property = "Author"];
+  optional string comment = 16 [(.bhom.field_info).property = "Comment"];
 }
 
 // Represents the differences between two sets of objects.
@@ -107,21 +107,21 @@ message ObjectDifferences {
 message PropertyDifference {
   option (.bhom.message_info).csharp_type = "BH.oM.Diffing.PropertyDifference";
   // The human-friendly name associated with this property difference. This may differ from the actual property name: see `FullName`.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   // A human-friendly description associated with this property difference.
-  string description = 10 [(.bhom.field_info).property = "Description"];
+  optional string description = 10 [(.bhom.field_info).property = "Description"];
   // The older value of this property (associated with the past version of the object).
   google.protobuf.Any past_value = 11 [(.bhom.field_info).property = "PastValue"];
   // The newer value of this property (associated with the following version of the object).
   google.protobuf.Any following_value = 12 [(.bhom.field_info).property = "FollowingValue"];
   // Actual Full Name of the object's property whose value is different.
-  string full_name = 13 [(.bhom.field_info).property = "FullName"];
+  optional string full_name = 13 [(.bhom.field_info).property = "FullName"];
 }
 
 message Revision {
   option (.bhom.message_info).csharp_type = "BH.oM.Diffing.Revision";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -130,13 +130,13 @@ message Revision {
   // Unique GUID of this Revision.
   string revision_id = 11 [(.bhom.field_info).property = "RevisionID"];
   // Name assigned to this Revision. It may be descriptive of the changes included in this Revision, e.g. AddedBasementColumns.
-  string revision_name = 12 [(.bhom.field_info).property = "RevisionName"];
+  optional string revision_name = 12 [(.bhom.field_info).property = "RevisionName"];
   // In UTC.Now ticks. Automatically defined when creating a new Revision.
   int64 timestamp = 13 [(.bhom.field_info).property = "Timestamp"];
   // Author of the Stream Revision. Automatically calculated as it should be univocally defined.
-  string author = 14 [(.bhom.field_info).property = "Author"];
+  optional string author = 14 [(.bhom.field_info).property = "Author"];
   // Any comment to be added on this this Revision.
-  string comment = 15 [(.bhom.field_info).property = "Comment"];
+  optional string comment = 15 [(.bhom.field_info).property = "Comment"];
   // Objects to be included in this Revision.
   repeated google.protobuf.Any objects = 16 [(.bhom.field_info).property = "Objects"];
   // Diffing settings for this Revision. Hashes of objects contained in this stream will be computed based on these configs.
@@ -147,22 +147,22 @@ message Revision {
 message RevisionFragment {
   option (.bhom.message_info).csharp_type = "BH.oM.Diffing.RevisionFragment";
   // Current object Hash.
-  string hash = 10 [(.bhom.field_info).property = "Hash"];
+  optional string hash = 10 [(.bhom.field_info).property = "Hash"];
   // Previous object Hash, typically the one it had in its previous Revision.
-  string previous_hash = 11 [(.bhom.field_info).property = "PreviousHash"];
+  optional string previous_hash = 11 [(.bhom.field_info).property = "PreviousHash"];
 }
 
 // Points to a specific Stream. Can be used to generate a new Stream and StreamId.
 message StreamPointer {
   option (.bhom.message_info).csharp_type = "BH.oM.Diffing.StreamPointer";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   string stream_id = 10 [(.bhom.field_info).property = "StreamID"];
-  string stream_name = 11 [(.bhom.field_info).property = "StreamName"];
-  string description = 12 [(.bhom.field_info).property = "Description"];
+  optional string stream_name = 11 [(.bhom.field_info).property = "StreamName"];
+  optional string description = 12 [(.bhom.field_info).property = "Description"];
   int64 timestamp = 13 [(.bhom.field_info).property = "Timestamp"];
 }
 

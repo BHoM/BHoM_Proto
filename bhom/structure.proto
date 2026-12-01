@@ -14,7 +14,7 @@ import "google/protobuf/any.proto";
 message BHoMGroup_Bar {
   option (.bhom.message_info).csharp_type = "BH.oM.Base.BHoMGroup`1[[BH.oM.Structure.Elements.Bar, Structure_oM, Version=10.0.0.0, Culture=neutral, PublicKeyToken=null]]";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -24,7 +24,7 @@ message BHoMGroup_Bar {
 message BHoMGroup_IAreaElement {
   option (.bhom.message_info).csharp_type = "BH.oM.Base.BHoMGroup`1[[BH.oM.Structure.Elements.IAreaElement, Structure_oM, Version=10.0.0.0, Culture=neutral, PublicKeyToken=null]]";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -34,7 +34,7 @@ message BHoMGroup_IAreaElement {
 message BHoMGroup_Node {
   option (.bhom.message_info).csharp_type = "BH.oM.Base.BHoMGroup`1[[BH.oM.Structure.Elements.Node, Structure_oM, Version=10.0.0.0, Culture=neutral, PublicKeyToken=null]]";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -46,7 +46,7 @@ message BarRelease {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Constraints.BarRelease";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -61,7 +61,7 @@ message Constraint3DOF {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Constraints.Constraint3DOF";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -84,7 +84,7 @@ message Constraint4DOF {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Constraints.Constraint4DOF";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -111,7 +111,7 @@ message Constraint6DOF {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Constraints.Constraint6DOF";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -165,7 +165,7 @@ message LinkConstraint {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Constraints.LinkConstraint";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -198,19 +198,19 @@ message LinkConstraint {
 message DesignGroup {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Design.DesignGroup";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   int32 number = 10 [(.bhom.field_info).property = "Number"];
-  string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
+  optional string material_name = 11 [(.bhom.field_info).property = "MaterialName"];
   repeated int32 member_ids = 12 [(.bhom.field_info).property = "MemberIds"];
 }
 
 message Span {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Design.Span";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -230,7 +230,7 @@ enum SpanDirection {
 message StructuralLayout {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Design.StructuralLayout";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -245,7 +245,7 @@ message StructuralLayout {
 message Bar {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Elements.Bar";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -283,7 +283,7 @@ enum BarFEAType {
 message Edge {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Elements.Edge";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -301,7 +301,7 @@ message Edge {
 message FEMesh {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Elements.FEMesh";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -317,7 +317,7 @@ message FEMesh {
 message FEMeshFace {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Elements.FEMeshFace";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -346,7 +346,7 @@ message IAreaElement {
 message Node {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Elements.Node";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -362,7 +362,7 @@ message Node {
 message Opening {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Elements.Opening";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -374,7 +374,7 @@ message Opening {
 message PadFoundation {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Elements.PadFoundation";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -394,7 +394,7 @@ message PadFoundation {
 message Panel {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Elements.Panel";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -415,7 +415,7 @@ message Panel {
 message Pile {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Elements.Pile";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -437,7 +437,7 @@ message Pile {
 message PileFoundation {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Elements.PileFoundation";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -450,7 +450,7 @@ message PileFoundation {
 message RetainingWall {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Elements.RetainingWall";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -472,7 +472,7 @@ message RetainingWall {
 message RigidLink {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Elements.RigidLink";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -487,7 +487,7 @@ message RigidLink {
 message Stem {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Elements.Stem";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -527,7 +527,7 @@ enum StructuralUsage2D {
 message Surface {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Elements.Surface";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -543,7 +543,7 @@ message Surface {
 message ColumnData {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.ColumnData";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -555,7 +555,7 @@ message ColumnData {
 message CompositeSteelInfillBeams {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.CompositeSteelInfillBeams";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -599,7 +599,7 @@ message CompositeSteelInfillBeams {
 message ConcreteColumnConfiguration {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.ConcreteColumnConfiguration";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -625,7 +625,7 @@ message ConcreteVolumeOverride {
 message Drophead {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.Drophead";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -651,7 +651,7 @@ enum EdgeCondition {
 message EstimateBeamReinforcement {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.EstimateBeamReinforcement";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -665,7 +665,7 @@ message EstimateBeamReinforcement {
 message EstimateSlabReinforcement {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.EstimateSlabReinforcement";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -679,7 +679,7 @@ message EstimateSlabReinforcement {
 message HybridConcreteOnTimber {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.FloorConfigurations.HybridConcreteOnTimber";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -703,7 +703,7 @@ message HybridConcreteOnTimber {
 message HybridTimberOnConcrete {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.FloorConfigurations.HybridTimberOnConcrete";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -727,7 +727,7 @@ message HybridTimberOnConcrete {
 message HybridTimberOnConcreteAndTimber {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.FloorConfigurations.HybridTimberOnConcreteAndTimber";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -751,7 +751,7 @@ message HybridTimberOnConcreteAndTimber {
 message HybridTimberOnSteel {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.FloorConfigurations.HybridTimberOnSteel";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -780,7 +780,7 @@ message FloorDesign {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.FloorDesign";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // Name of the floor design.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -805,9 +805,9 @@ message FloorDesign {
   // Position of the floor bay within the floor plate that the design applies to. Defaults to Interior.
   EdgeCondition edge_condition = 19 [(.bhom.field_info).property = "EdgeCondition"];
   // Structural engineering code to which the floor bay has been designed.
-  string design_code = 20 [(.bhom.field_info).property = "DesignCode"];
+  optional string design_code = 20 [(.bhom.field_info).property = "DesignCode"];
   // Design assumptions and additional information about the design.
-  string design_notes = 21 [(.bhom.field_info).property = "DesignNotes"];
+  optional string design_notes = 21 [(.bhom.field_info).property = "DesignNotes"];
 }
 
 // Base interface for the reinforcement definition of the beams in a floor configuration, for example EstimateBeamReinforcement.
@@ -871,7 +871,7 @@ message ISlabReinforcement {
 message InSituConcreteFrame {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.InSituConcreteFrame";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -897,7 +897,7 @@ message InSituConcreteFrame {
 message LayoutSlabReinforcement {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.LayoutSlabReinforcement";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -909,7 +909,7 @@ message LayoutSlabReinforcement {
 message OneWayBiscuitSlab {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.OneWayBiscuitSlab";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -929,7 +929,7 @@ message OneWayBiscuitSlab {
 message OneWayHollowcoreSlab {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.OneWayHollowcoreSlab";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -949,7 +949,7 @@ message OneWayHollowcoreSlab {
 message OneWayRCFlatSlab {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.OneWayRCFlatSlab";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -969,7 +969,7 @@ message OneWayRCFlatSlab {
 message OneWayRCRibbedSlab {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.OneWayRCRibbedSlab";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1012,7 +1012,7 @@ message PopulateOptions {
 message PrecastConcreteFrameBiscuit {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.PrecastConcreteFrameBiscuit";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1038,7 +1038,7 @@ message PrecastConcreteFrameBiscuit {
 message PrecastConcreteFrameHollow {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.PrecastConcreteFrameHollow";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1064,7 +1064,7 @@ message PrecastConcreteFrameHollow {
 message PrecastConcreteFrameRibbed {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.PrecastConcreteFrameRibbed";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1090,7 +1090,7 @@ message PrecastConcreteFrameRibbed {
 message RCFlatSlab {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.RCFlatSlab";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1106,7 +1106,7 @@ message RCFlatSlab {
 message RCVoidedFlatSlab {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.RCVoidedFlatSlab";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1122,7 +1122,7 @@ message RCVoidedFlatSlab {
 message SteelColumnConfiguration {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.SteelColumnConfiguration";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1142,7 +1142,7 @@ message SteelColumnConfiguration {
 message SteelInfillBeams {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.SteelInfillBeams";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1172,7 +1172,7 @@ message SteelInfillBeams {
 message TimberColumnConfiguration {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.TimberColumnConfiguration";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1188,7 +1188,7 @@ message TimberColumnConfiguration {
 message TimberInfillBeams {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.TimberInfillBeams";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1210,7 +1210,7 @@ message TimberInfillBeams {
 message TimberJoistFloor {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.TimberJoistFloor";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1238,7 +1238,7 @@ message TimberJoistFloor {
 message WaffleSlab {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.WaffleSlab";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1255,7 +1255,7 @@ message ConnectionAllowance {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Fragments.ConnectionAllowance";
   // Optional name for the connection allowance. It will be assigned as the name of the takeoff material. If left empty, the name of the material (or the name of the material of the element) will be used instead.
   // This can be useful if one wants to differentiate between connection and element contributions in the takeoff.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   // Additional connection allowance expressed as a ratio of the mass of the element. For example, a value of 0.1 means a connection allowance equal to 10% of the mass of the element to which this fragment is applied.
   double allowance = 10 [(.bhom.field_info).property = "Allowance"];  // [Ratio, -]
   // Optional material to be used for the connection. If null, the material of the element will be assumed.
@@ -1317,7 +1317,7 @@ message SurfacePropertyModifier {
 message AreaDifferentialTemperatureLoad {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Loads.AreaDifferentialTemperatureLoad";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1337,7 +1337,7 @@ message AreaDifferentialTemperatureLoad {
 message AreaUniformTemperatureLoad {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Loads.AreaUniformTemperatureLoad";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1357,7 +1357,7 @@ message AreaUniformTemperatureLoad {
 message AreaUniformlyDistributedLoad {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Loads.AreaUniformlyDistributedLoad";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1377,7 +1377,7 @@ message AreaUniformlyDistributedLoad {
 message BarDifferentialTemperatureLoad {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Loads.BarDifferentialTemperatureLoad";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1399,7 +1399,7 @@ message BarDifferentialTemperatureLoad {
 message BarPointLoad {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Loads.BarPointLoad";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1423,7 +1423,7 @@ message BarPointLoad {
 message BarPrestressLoad {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Loads.BarPrestressLoad";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1443,7 +1443,7 @@ message BarPrestressLoad {
 message BarUniformTemperatureLoad {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Loads.BarUniformTemperatureLoad";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1463,7 +1463,7 @@ message BarUniformTemperatureLoad {
 message BarUniformlyDistributedLoad {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Loads.BarUniformlyDistributedLoad";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1485,7 +1485,7 @@ message BarUniformlyDistributedLoad {
 message BarVaryingDistributedLoad {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Loads.BarVaryingDistributedLoad";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1530,7 +1530,7 @@ enum CaseType {
 message ContourLoad {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Loads.ContourLoad";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1550,7 +1550,7 @@ message ContourLoad {
 message ContourLoadSet {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Loads.ContourLoadSet";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1570,7 +1570,7 @@ enum DifferentialTemperatureLoadDirection {
 message GeometricalLineLoad {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Loads.GeometricalLineLoad";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1598,7 +1598,7 @@ message GeometricalLineLoad {
 message GravityLoad {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Loads.GravityLoad";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1636,7 +1636,7 @@ message LoadCombination {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Loads.LoadCombination";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1685,7 +1685,7 @@ message Loadcase {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Loads.Loadcase";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1698,7 +1698,7 @@ message Loadcase {
 message PointAcceleration {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Loads.PointAcceleration";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1718,7 +1718,7 @@ message PointAcceleration {
 message PointDisplacement {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Loads.PointDisplacement";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1738,7 +1738,7 @@ message PointDisplacement {
 message PointLoad {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Loads.PointLoad";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1758,7 +1758,7 @@ message PointLoad {
 message PointVelocity {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Loads.PointVelocity";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1779,7 +1779,7 @@ message TimeHistoryLoadcase {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Loads.TimeHistoryLoadcase";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // Unique name identifying the time history load case.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1798,7 +1798,7 @@ message UniformLoadSet {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Loads.UniformLoadSet";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // Description of this set of loads, as would appear on a load map
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1811,7 +1811,7 @@ message UniformLoadSetRecord {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Loads.UniformLoadSetRecord";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // Description of the source of this load, such as: 'Partitions', 'Occupancy', or 'MEP & Ceiling'
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1826,7 +1826,7 @@ message Aluminium {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.MaterialFragments.Aluminium";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // Unique Names are required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1846,7 +1846,7 @@ message Concrete {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.MaterialFragments.Concrete";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1870,7 +1870,7 @@ message GenericIsotropicMaterial {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.MaterialFragments.GenericIsotropicMaterial";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1890,7 +1890,7 @@ message GenericOrthotropicMaterial {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.MaterialFragments.GenericOrthotropicMaterial";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -1912,7 +1912,7 @@ message Glulam {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.MaterialFragments.Glulam";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -2004,7 +2004,7 @@ message LaminatedVeneerLumberCrossbands {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.MaterialFragments.LaminatedVeneerLumberCrossbands";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -2107,7 +2107,7 @@ message LaminatedVeneerLumberParallel {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.MaterialFragments.LaminatedVeneerLumberParallel";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -2213,7 +2213,7 @@ message SawnTimber {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.MaterialFragments.SawnTimber";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -2276,7 +2276,7 @@ message Steel {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.MaterialFragments.Steel";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -2300,7 +2300,7 @@ message Timber {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.MaterialFragments.Timber";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // Name. A unique name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -2367,7 +2367,7 @@ enum TimberAnalysisStiffness {
 message Offset {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Offsets.Offset";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -2381,7 +2381,7 @@ message Offset {
 message BarRebarIntent {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Reinforcement.BarRebarIntent";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -2405,7 +2405,7 @@ message IBarReinforcement {
 message LongitudinalReinforcement {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Reinforcement.LongitudinalReinforcement";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -2425,7 +2425,7 @@ message LongitudinalReinforcement {
 message PanelRebarIntent {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Reinforcement.PanelRebarIntent";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -2438,7 +2438,7 @@ message PanelRebarIntent {
 message PanelReinforcement {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Reinforcement.PanelReinforcement";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -2468,7 +2468,7 @@ message PanelReinforcement {
 message ReinforcementRegion {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Reinforcement.ReinforcementRegion";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -2482,7 +2482,7 @@ message ReinforcementRegion {
 message TransverseReinforcement {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Reinforcement.TransverseReinforcement";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -2749,7 +2749,7 @@ message BarRequiredArea {
   // Minimum required area of torsion reinforcement.
   double torsion = 14 [(.bhom.field_info).property = "Torsion"];  // [Area, m²]
   // Material name for the reinforcement.
-  string material_name = 15 [(.bhom.field_info).property = "MaterialName"];
+  optional string material_name = 15 [(.bhom.field_info).property = "MaterialName"];
   // Id of the bar that this result belongs to. When extracted from an analysis package, the object id will match the format and value used in that particular package.
   google.protobuf.Any object_id = 16 [(.bhom.field_info).property = "ObjectId"];  // any IComparable: a message, or a google.protobuf wrapper for single values
   // Identifier for the Loadcase or LoadCombination that the result belongs to. Is generally name or number of the loadcase, depending on the analysis package.
@@ -2849,8 +2849,8 @@ message CompositeUtilisation {
   double position = 14 [(.bhom.field_info).property = "Position"];
   // How many division points along the bar was used when extracting this result. This generally means that this many results with the same ObjectId, ResultCase and TimeStep was extracted.
   int32 divisions = 15 [(.bhom.field_info).property = "Divisions"];
-  string minor_effective_length = 16 [(.bhom.field_info).property = "MinorEffectiveLength"];
-  string major_effective_length = 17 [(.bhom.field_info).property = "MajorEffectiveLength"];
+  optional string minor_effective_length = 16 [(.bhom.field_info).property = "MinorEffectiveLength"];
+  optional string major_effective_length = 17 [(.bhom.field_info).property = "MajorEffectiveLength"];
   int32 steel_class = 18 [(.bhom.field_info).property = "SteelClass"];
   double tension_compression_ratio = 19 [(.bhom.field_info).property = "TensionCompressionRatio"];
   double minor_bending_ratio = 20 [(.bhom.field_info).property = "MinorBendingRatio"];
@@ -3099,7 +3099,7 @@ message MeshRequiredArea {
   // Minimum required area of torsion reinforcement.
   double torsion = 25 [(.bhom.field_info).property = "Torsion"];  // [AreaPerUnitLength, m²/m]
   // Material name for the reinforcement.
-  string material_name = 26 [(.bhom.field_info).property = "MaterialName"];
+  optional string material_name = 26 [(.bhom.field_info).property = "MaterialName"];
 }
 
 // Full collection of discrete results for a Panel/FEMesh for a specific Loadcase or LoadCombination.
@@ -3490,8 +3490,8 @@ message SteelUtilisation {
   double position = 14 [(.bhom.field_info).property = "Position"];
   // How many division points along the bar was used when extracting this result. This generally means that this many results with the same ObjectId, ResultCase and TimeStep was extracted.
   int32 divisions = 15 [(.bhom.field_info).property = "Divisions"];
-  string major_effective_length = 16 [(.bhom.field_info).property = "MajorEffectiveLength"];
-  string minor_effective_length = 17 [(.bhom.field_info).property = "MinorEffectiveLength"];
+  optional string major_effective_length = 16 [(.bhom.field_info).property = "MajorEffectiveLength"];
+  optional string minor_effective_length = 17 [(.bhom.field_info).property = "MinorEffectiveLength"];
   int32 steel_class = 18 [(.bhom.field_info).property = "SteelClass"];
   double tension_compression_ratio = 19 [(.bhom.field_info).property = "TensionCompressionRatio"];
   double major_shear_ratio = 20 [(.bhom.field_info).property = "MajorShearRatio"];
@@ -3515,7 +3515,7 @@ message SteelUtilisation {
 message StoreyDrift {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.Results.StoreyDrift";
   // Storey name.
-  string storey = 10 [(.bhom.field_info).property = "Storey"];
+  optional string storey = 10 [(.bhom.field_info).property = "Storey"];
   // Direction of the storey lateral displacement.
   .bhom.geometry.Vector direction = 11 [(.bhom.field_info).property = "Direction"];
   // Ratio between the storey drift and the storey height.
@@ -3535,7 +3535,7 @@ message AluminiumSection {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SectionProperties.AluminiumSection";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -3588,7 +3588,7 @@ message CableSection {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SectionProperties.CableSection";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -3656,7 +3656,7 @@ message CellularSection {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SectionProperties.CellularSection";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -3719,7 +3719,7 @@ message CompositeSection {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SectionProperties.CompositeSection";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -3776,7 +3776,7 @@ message ConcreteSection {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SectionProperties.ConcreteSection";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -3850,7 +3850,7 @@ message ExplicitSection {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SectionProperties.ExplicitSection";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -3901,7 +3901,7 @@ message GenericSection {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SectionProperties.GenericSection";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -4005,7 +4005,7 @@ message SteelSection {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SectionProperties.SteelSection";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -4062,7 +4062,7 @@ message TimberSection {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SectionProperties.TimberSection";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -4115,7 +4115,7 @@ message BiDirectionalVoided {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SurfaceProperties.BiDirectionalVoided";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -4144,7 +4144,7 @@ message BuiltUpDoubleRibbed {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SurfaceProperties.BuiltUpDoubleRibbed";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -4173,7 +4173,7 @@ message BuiltUpRibbed {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SurfaceProperties.BuiltUpRibbed";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -4200,7 +4200,7 @@ message Cassette {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SurfaceProperties.Cassette";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -4229,7 +4229,7 @@ message Cassette {
 message CircularHollowCoreOpeningProfiles {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SurfaceProperties.CircularHollowCoreOpeningProfiles";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -4244,7 +4244,7 @@ message ConstantThickness {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SurfaceProperties.ConstantThickness";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -4261,7 +4261,7 @@ message CorrugatedDeck {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SurfaceProperties.CorrugatedDeck";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -4288,7 +4288,7 @@ message CorrugatedDeck {
 message ElongatedCircularHollowCoreOpeningProfiles {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SurfaceProperties.ElongatedCircularHollowCoreOpeningProfiles";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -4305,7 +4305,7 @@ message HollowCore {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SurfaceProperties.HollowCore";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -4356,7 +4356,7 @@ message ISurfaceProperty {
 message Layer {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SurfaceProperties.Layer";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -4373,7 +4373,7 @@ message Layered {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SurfaceProperties.Layered";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -4401,7 +4401,7 @@ message LoadingPanelProperty {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SurfaceProperties.LoadingPanelProperty";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -4418,7 +4418,7 @@ message OneDirectionalVoided {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SurfaceProperties.OneDirectionalVoided";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -4460,7 +4460,7 @@ message Ribbed {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SurfaceProperties.Ribbed";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -4485,7 +4485,7 @@ message SlabOnDeck {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SurfaceProperties.SlabOnDeck";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -4498,7 +4498,7 @@ message SlabOnDeck {
   // Specifies if the ribs are running in local x or y direction.
   PanelDirection direction = 13 [(.bhom.field_info).property = "Direction"];
   // The name of the deck used; especially important if it is a specific manufactured product.
-  string deck_name = 14 [(.bhom.field_info).property = "DeckName"];
+  optional string deck_name = 14 [(.bhom.field_info).property = "DeckName"];
   // Nominal height of the metal deck, from top flute to bottom flute.
   double deck_height = 15 [(.bhom.field_info).property = "DeckHeight"];  // [Length, m]
   // Centre-centre distance between the ribs. Measured perpendicular to the rib direction. If this length is greater than the sum of BottomWidth and TopWidth, the deck is trapezoidal. If lesser, the deck has a dovetail shape.
@@ -4520,7 +4520,7 @@ message ToppedSlab {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SurfaceProperties.ToppedSlab";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -4539,7 +4539,7 @@ message Waffle {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.SurfaceProperties.Waffle";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // A unique Name is required for some structural packages to create and identify the object.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue

@@ -101,6 +101,24 @@ namespace BH.Test.Proto
         }
 
         /***************************************************/
+
+        [TestCase(null)]
+        [TestCase("")]
+        [TestCase("text")]
+        [Description("Checks that a null string, an empty string and a set string are all kept apart by a round trip, with the compiled and the reference reader.")]
+        public void StringPresenceRoundTrip(string name)
+        {
+            BHoMObject original = new BHoMObject { Name = name };
+
+            BH.Engine.Base.Compute.ClearCurrentEvents();
+            byte[] bytes = original.ToProtobuf(SchemaFile);
+            Assert.That(bytes, Is.EqualTo(original.ToProtobufReflection(SchemaFile)), "The compiled and reference writers differ.");
+
+            Assert.That(((BHoMObject)bytes.FromProtobuf(typeof(BHoMObject), SchemaFile)).Name, Is.EqualTo(name), "Compiled reader.");
+            Assert.That(((BHoMObject)bytes.FromProtobufReflection(typeof(BHoMObject), SchemaFile)).Name, Is.EqualTo(name), "Reference reader.");
+        }
+
+        /***************************************************/
         /**** Test Methods - Compiled writer            ****/
         /***************************************************/
 

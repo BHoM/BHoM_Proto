@@ -13,44 +13,44 @@ import "google/protobuf/timestamp.proto";
 message AnalysisProperties {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.AnalysisProperties";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // Whether the specimen is total or dissolved (ERES_TORD).
-  string total_or_dissolved = 10 [(.bhom.field_info).property = "TotalOrDissolved"];
+  optional string total_or_dissolved = 10 [(.bhom.field_info).property = "TotalOrDissolved"];
   // Accrediting body and reference number (when appropriate) (ERES_CRED).
-  string accrediting_body = 11 [(.bhom.field_info).property = "AccreditingBody"];
+  optional string accrediting_body = 11 [(.bhom.field_info).property = "AccreditingBody"];
   // Name of testing labratory or organisation (ERES_LAB).
-  string lab_name = 12 [(.bhom.field_info).property = "LabName"];
+  optional string lab_name = 12 [(.bhom.field_info).property = "LabName"];
   // Percentage of material removed (ERES_PERP).
   double percentage_removed = 13 [(.bhom.field_info).property = "PercentageRemoved"];
   // Size of material removed prior to test. Value represents lowest sized material removed (ERES_SIZE).
   double size_removed = 14 [(.bhom.field_info).property = "SizeRemoved"];  // [Length, m]
   // Instrument reference number or identifier (ERES_IREF).
-  string instrument_reference = 15 [(.bhom.field_info).property = "InstrumentReference"];
+  optional string instrument_reference = 15 [(.bhom.field_info).property = "InstrumentReference"];
   // Leachate preperation date and time (ERES_LDTM).
   google.protobuf.Timestamp leachate_date = 16 [(.bhom.field_info).property = "LeachateDate"];
   // Leachate preperation method (ERES_LMTH).
-  string leachate_method = 17 [(.bhom.field_info).property = "LeachateMethod"];
+  optional string leachate_method = 17 [(.bhom.field_info).property = "LeachateMethod"];
   // Dilution factor (ERES_DIL).
   int32 dilution_factor = 18 [(.bhom.field_info).property = "DilutionFactor"];
   // Basis (ERES_BAS).
-  string basis = 19 [(.bhom.field_info).property = "Basis"];
+  optional string basis = 19 [(.bhom.field_info).property = "Basis"];
   // Analysis location (ERES_LOCN).
-  string location = 20 [(.bhom.field_info).property = "Location"];
+  optional string location = 20 [(.bhom.field_info).property = "Location"];
 }
 
 // A representation of a borehole defined by a coordinate system, start point and end point based on the AGS schema.
 message Borehole {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.Borehole";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // Location identifier for the borehole unique to the project (LOCA_ID).
-  string id = 10 [(.bhom.field_info).property = "Id"];
+  optional string id = 10 [(.bhom.field_info).property = "Id"];
   // The top of the borehole within the coordinate system provided (LOCA_NATE, LOCA_NATEN, LOCA_GL).
   .bhom.geometry.Point top = 11 [(.bhom.field_info).property = "Top"];
   // The bottom of the borehole within the coordinate system provided (LOCA_ETRV, LOCA_NTRV, LOCA_FDEP).
@@ -73,7 +73,7 @@ message Borehole {
 message BoreholeReference {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.BoreholeReference";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -82,55 +82,55 @@ message BoreholeReference {
   // End date of the activity (LOCA_ENDD).
   google.protobuf.Timestamp end_date = 11 [(.bhom.field_info).property = "EndDate"];
   // Associated file reference including instructions and photographs (FILE_FSET).
-  string file = 12 [(.bhom.field_info).property = "File"];
+  optional string file = 12 [(.bhom.field_info).property = "File"];
   // Link to storage of borehole data.
-  string url = 13 [(.bhom.field_info).property = "URL"];
+  optional string url = 13 [(.bhom.field_info).property = "URL"];
   // Original hole id (LOCA_ORID).
-  string original_id = 14 [(.bhom.field_info).property = "OriginalId"];
+  optional string original_id = 14 [(.bhom.field_info).property = "OriginalId"];
   // Original job reference (LOCA_ORJO).
-  string original_reference = 15 [(.bhom.field_info).property = "OriginalReference"];
+  optional string original_reference = 15 [(.bhom.field_info).property = "OriginalReference"];
   // Originating company (LOCA_ORCO).
-  string original_company = 16 [(.bhom.field_info).property = "OriginalCompany"];
+  optional string original_company = 16 [(.bhom.field_info).property = "OriginalCompany"];
 }
 
 // References to associated files, remarks and batchcodes.
 message ContaminantReference {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.ContaminantReference";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // Reference for the contaminant sample (SAMP_REF).
-  string reference = 10 [(.bhom.field_info).property = "Reference"];
+  optional string reference = 10 [(.bhom.field_info).property = "Reference"];
   // Unique identifier for the contaminant sample (SAMP_ID).
-  string id = 11 [(.bhom.field_info).property = "Id"];
+  optional string id = 11 [(.bhom.field_info).property = "Id"];
   // Receipt date at the labratory for the contaminant sample (ERES_RDAT).
   google.protobuf.Timestamp receipt_date = 12 [(.bhom.field_info).property = "ReceiptDate"];
   // Batch code for the contaminant sample (ERES_SGRP).
-  string batch_code = 13 [(.bhom.field_info).property = "BatchCode"];
+  optional string batch_code = 13 [(.bhom.field_info).property = "BatchCode"];
   // Associated file reference including instructions and photographs (FILE_FSET).
-  string files = 14 [(.bhom.field_info).property = "Files"];
+  optional string files = 14 [(.bhom.field_info).property = "Files"];
 }
 
 // A representation of a contaminant sample defined by the depth of the sample, the chemical code and name based on the AGS schema.
 message ContaminantSample {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.ContaminantSample";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // Location identifier relating the borehole to the strata (LOCA_ID).
-  string id = 10 [(.bhom.field_info).property = "Id"];
+  optional string id = 10 [(.bhom.field_info).property = "Id"];
   // Depth to the top of the sample, measured from the top of the borehole (SAMP_TOP).
   double top = 11 [(.bhom.field_info).property = "Top"];  // [Length, m]
   // Chemical code for the contaminant (ERES_CODE).
-  string chemical = 12 [(.bhom.field_info).property = "Chemical"];
+  optional string chemical = 12 [(.bhom.field_info).property = "Chemical"];
   // The amount of the chemical present (ERES_RTXT).
   double result = 13 [(.bhom.field_info).property = "Result"];  // [MassFraction, kg/kg]
   // The type of sample (SAMP_TYPE).
-  string type = 14 [(.bhom.field_info).property = "Type"];
+  optional string type = 14 [(.bhom.field_info).property = "Type"];
   // The quantity of the Result as a QuantityType such as Concentration, Molality, Molarity.
   string result_quantity = 15 [(.bhom.field_info).property = "ResultQuantity"];  // C# type full name
   // A list of different properties including references, tests, analysis, results and detection.
@@ -141,7 +141,7 @@ message ContaminantSample {
 message DetectionProperties {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.DetectionProperties";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -222,12 +222,12 @@ message ITestProperties {
 message InSituVane {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.InSituVane";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // Location identifier relating the borehole to the test (LOCA_ID).
-  string id = 10 [(.bhom.field_info).property = "Id"];
+  optional string id = 10 [(.bhom.field_info).property = "Id"];
   // Depth to the top of the sample, measured from the top of the borehole (IVAN_DEPTH).
   double top = 11 [(.bhom.field_info).property = "Top"];  // [Length, m]
   // A list of different properties including references, tests, analysis, results and detection.
@@ -240,27 +240,27 @@ message InSituVane {
 message InSituVaneReferenceProperties {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.InSituVaneReferenceProperties";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // Details of vane test and vane size (IVAN_REM).
-  string details = 10 [(.bhom.field_info).property = "Details"];
+  optional string details = 10 [(.bhom.field_info).property = "Details"];
   // Details of weather and environmental conditions during test (IVAN_ENV).
-  string weather = 11 [(.bhom.field_info).property = "Weather"];
+  optional string weather = 11 [(.bhom.field_info).property = "Weather"];
   // Test date (IVAN_DATE).
   google.protobuf.Timestamp date = 12 [(.bhom.field_info).property = "Date"];
   // Stratum refrence shown on trial pit or traverse sketch (GEOL_STAT).
-  string stratum_reference = 13 [(.bhom.field_info).property = "StratumReference"];
+  optional string stratum_reference = 13 [(.bhom.field_info).property = "StratumReference"];
   // Associated file references (FILE_FSET).
-  string file_reference = 14 [(.bhom.field_info).property = "FileReference"];
+  optional string file_reference = 14 [(.bhom.field_info).property = "FileReference"];
 }
 
 // Properties related to the results based on the in situ hand vane tests.
 message InSituVaneResultProperties {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.InSituVaneResultProperties";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -272,22 +272,22 @@ message InSituVaneResultProperties {
 message InSituVaneTestProperties {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.InSituVaneTestProperties";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // Test reference (IVAN_TESN).
-  string reference = 10 [(.bhom.field_info).property = "Reference"];
+  optional string reference = 10 [(.bhom.field_info).property = "Reference"];
   // Vane Type (IVAN_TYPE).
-  string type = 11 [(.bhom.field_info).property = "Type"];
+  optional string type = 11 [(.bhom.field_info).property = "Type"];
   // Test Method (IVAN_METH).
-  string method = 12 [(.bhom.field_info).property = "Method"];
+  optional string method = 12 [(.bhom.field_info).property = "Method"];
   // Name of testing organisation (IVAN_CONT).
-  string tester = 13 [(.bhom.field_info).property = "Tester"];
+  optional string tester = 13 [(.bhom.field_info).property = "Tester"];
   // Accrediting body and reference number (IVAN_CRED).
-  string accrediting_body = 14 [(.bhom.field_info).property = "AccreditingBody"];
+  optional string accrediting_body = 14 [(.bhom.field_info).property = "AccreditingBody"];
   // Test Status (TEST_STAT).
-  string status = 15 [(.bhom.field_info).property = "Status"];
+  optional string status = 15 [(.bhom.field_info).property = "Status"];
 }
 
 // Geology description expressed as a single legend code based on the AGS schema v4.1.
@@ -474,58 +474,58 @@ enum Legend {
 message Location {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.Location";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // Method of location (LOCA_LOCM).
-  string method = 10 [(.bhom.field_info).property = "Method"];
+  optional string method = 10 [(.bhom.field_info).property = "Method"];
   // Site location sub division (within project) code or description (LOCA_LOCA).
-  string sub_division = 11 [(.bhom.field_info).property = "SubDivision"];
+  optional string sub_division = 11 [(.bhom.field_info).property = "SubDivision"];
   // Investigation phase grouping code or description (LOCA_CLST).
-  string phase = 12 [(.bhom.field_info).property = "Phase"];
+  optional string phase = 12 [(.bhom.field_info).property = "Phase"];
   // Alignment identifier (LOCA_ALID).
-  string alignment = 13 [(.bhom.field_info).property = "Alignment"];
+  optional string alignment = 13 [(.bhom.field_info).property = "Alignment"];
   // Offset from the alignment (LOCA_OFFS).
   double offset = 14 [(.bhom.field_info).property = "Offset"];
   // Chainage relating to the project (LOCA_CNGE).
-  string chainage = 15 [(.bhom.field_info).property = "Chainage"];
+  optional string chainage = 15 [(.bhom.field_info).property = "Chainage"];
   // Reference to details of algorithm used to calculate local grid reference, local ground levels or chainage (LOCA_TRAN).
-  string algorithm = 16 [(.bhom.field_info).property = "Algorithm"];
+  optional string algorithm = 16 [(.bhom.field_info).property = "Algorithm"];
 }
 
 // Methodology for the borehole, remarks and comments (e.g. for termination).
 message Methodology {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.Methodology";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // Type of activity (LOCA_TYPE).
-  string type = 10 [(.bhom.field_info).property = "Type"];
+  optional string type = 10 [(.bhom.field_info).property = "Type"];
   // Status of information relating to this positio (LOCA_STAT).
-  string status = 11 [(.bhom.field_info).property = "Status"];
+  optional string status = 11 [(.bhom.field_info).property = "Status"];
   // General remarks for the investigation (LOCA_REM).
-  string remarks = 12 [(.bhom.field_info).property = "Remarks"];
+  optional string remarks = 12 [(.bhom.field_info).property = "Remarks"];
   // Purpose of the activity (LOCA_PURP).
-  string purpose = 13 [(.bhom.field_info).property = "Purpose"];
+  optional string purpose = 13 [(.bhom.field_info).property = "Purpose"];
   // Reason for activity termination (LOCA_TERM).
-  string termination = 14 [(.bhom.field_info).property = "Termination"];
+  optional string termination = 14 [(.bhom.field_info).property = "Termination"];
 }
 
 // Properties related to the results based on the tests of the contaminant.
 message ResultProperties {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.ResultProperties";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // The result type for the contaminant sample (ERES_RTCD).
-  string type = 10 [(.bhom.field_info).property = "Type"];
+  optional string type = 10 [(.bhom.field_info).property = "Type"];
   // The interepreted qualifier that shows whether a Result was lower than a detection threshold (ERES_IQLF).
-  string qualifier = 11 [(.bhom.field_info).property = "Qualifier"];
+  optional string qualifier = 11 [(.bhom.field_info).property = "Qualifier"];
   // Is the result reportable (ERES_RRES).
   bool reportable = 12 [(.bhom.field_info).property = "Reportable"];
   // Detect flag (ERES_DETF).
@@ -545,12 +545,12 @@ enum RunType {
 message SPT {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.SPT";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // Location identifier relating the borehole to the strata (LOCA_ID).
-  string id = 10 [(.bhom.field_info).property = "Id"];
+  optional string id = 10 [(.bhom.field_info).property = "Id"];
   // Depth to the top of the sample, measured from the top of the borehole (ISPT_TOP).
   double top = 11 [(.bhom.field_info).property = "Top"];  // [Length, m]
   // SPT Number of Blows during main drive (ISPT_NVAL).
@@ -569,26 +569,26 @@ message SPT {
 message SPTReferenceProperties {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.SPTReferenceProperties";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // Associated file reference (FILE_FSET).
-  string file_reference = 10 [(.bhom.field_info).property = "FileReference"];
+  optional string file_reference = 10 [(.bhom.field_info).property = "FileReference"];
   // Remarks or Comments (ISPT_REM).
-  string remarks = 11 [(.bhom.field_info).property = "Remarks"];
+  optional string remarks = 11 [(.bhom.field_info).property = "Remarks"];
 }
 
 // Properties related to the results of the standard penetration test.
 message SPTResultProperties {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.SPTResultProperties";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // Reported standard penetration test result (ISPT_REP.
-  string reported_result = 10 [(.bhom.field_info).property = "ReportedResult"];
+  optional string reported_result = 10 [(.bhom.field_info).property = "ReportedResult"];
   // Number of blows for seating drive (ISPT_SEAT).
   int32 seating_drive_blows = 11 [(.bhom.field_info).property = "SeatingDriveBlows"];
   // Number of blows for main test drive (ISPT_MAIN).
@@ -629,14 +629,14 @@ message SPTResultProperties {
 message SPTTestProperties {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.SPTTestProperties";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // Hammer number (ISPT_HAM).
-  string hammer_number = 10 [(.bhom.field_info).property = "HammerNumber"];
+  optional string hammer_number = 10 [(.bhom.field_info).property = "HammerNumber"];
   // Type of test (SPT_TYPE).
-  string type = 11 [(.bhom.field_info).property = "Type"];
+  optional string type = 11 [(.bhom.field_info).property = "Type"];
   // Depth to water at time of test, set to NaN if dry (ISPT_WAT).
   double water_depth = 12 [(.bhom.field_info).property = "WaterDepth"];  // [Length, m]
   // Casing depth at time of test (ISPT_CAS).
@@ -644,13 +644,13 @@ message SPTTestProperties {
   // True if the standard penetration test was carried out in soft rock. (ISPT_ROCK).
   bool soft_rock = 14 [(.bhom.field_info).property = "SoftRock"];
   // Weather conditons during test (ISPT_ENV).
-  string weather_conditions = 15 [(.bhom.field_info).property = "WeatherConditions"];
+  optional string weather_conditions = 15 [(.bhom.field_info).property = "WeatherConditions"];
   // Test method (ISPT_METH).
-  string method = 16 [(.bhom.field_info).property = "Method"];
+  optional string method = 16 [(.bhom.field_info).property = "Method"];
   // Accrediting body (ISPT_CRED).
-  string accrediting_body = 17 [(.bhom.field_info).property = "AccreditingBody"];
+  optional string accrediting_body = 17 [(.bhom.field_info).property = "AccreditingBody"];
   // Test Status (TEST_STAT)
-  string status = 18 [(.bhom.field_info).property = "Status"];
+  optional string status = 18 [(.bhom.field_info).property = "Status"];
 }
 
 // Sample type description based on the AGS schema v4.1.
@@ -665,26 +665,26 @@ enum SampleType {
 message Stratum {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.Stratum";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // Location identifier relating the borehole to the strata (LOCA_ID).
-  string id = 10 [(.bhom.field_info).property = "Id"];
+  optional string id = 10 [(.bhom.field_info).property = "Id"];
   // Depth to the top of the strata based on the datum provided on the Borehole (GEOL_TOP).
   double top = 11 [(.bhom.field_info).property = "Top"];  // [Length, m]
   // Depth to the bottom of the strata based on the datum provided on the Borehole (GEOL_BOT).
   double bottom = 12 [(.bhom.field_info).property = "Bottom"];  // [Length, m]
   // General description of the strata (GEOL_DESC).
-  string log_description = 13 [(.bhom.field_info).property = "LogDescription"];
+  optional string log_description = 13 [(.bhom.field_info).property = "LogDescription"];
   // The legend code summarising the LogDescription (GEOL_LEG).
-  string legend = 14 [(.bhom.field_info).property = "Legend"];
+  optional string legend = 14 [(.bhom.field_info).property = "Legend"];
   // The observed geology expressed as a GeologicalUnit (GEOL_GEOL).
-  string observed_geology = 15 [(.bhom.field_info).property = "ObservedGeology"];
+  optional string observed_geology = 15 [(.bhom.field_info).property = "ObservedGeology"];
   // The interpreted geology expressed as an engineering material (GEOL_GEO2).
-  string interpreted_geology = 16 [(.bhom.field_info).property = "InterpretedGeology"];
+  optional string interpreted_geology = 16 [(.bhom.field_info).property = "InterpretedGeology"];
   // The optional interpreted geology expressed as an engineering material (GEOL_GEO3).
-  string optional_interpreted_geology = 17 [(.bhom.field_info).property = "OptionalInterpretedGeology"];
+  optional string optional_interpreted_geology = 17 [(.bhom.field_info).property = "OptionalInterpretedGeology"];
   // The optional stratum properties.
   repeated IStratumProperty properties = 18 [(.bhom.field_info).property = "Properties"];
 }
@@ -693,16 +693,16 @@ message Stratum {
 message StratumReference {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.StratumReference";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // General remarks for the investigation (GEOL_REF).
-  string remarks = 10 [(.bhom.field_info).property = "Remarks"];
+  optional string remarks = 10 [(.bhom.field_info).property = "Remarks"];
   // BGS Lexicon code for the strata (GEOL_BGS).
-  string lexicon_code = 11 [(.bhom.field_info).property = "LexiconCode"];
+  optional string lexicon_code = 11 [(.bhom.field_info).property = "LexiconCode"];
   // Associated file reference including instructions and photographs (FILE_FSET).
-  string files = 12 [(.bhom.field_info).property = "Files"];
+  optional string files = 12 [(.bhom.field_info).property = "Files"];
 }
 
 // Test matrix description based on the AGS schema v4.1.
@@ -716,52 +716,52 @@ enum TestMatrix {
 message TestProperties {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.TestProperties";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // Labratory test name for the contaminant sample (ERES_TNAM).
-  string lab_test_name = 10 [(.bhom.field_info).property = "LabTestName"];
+  optional string lab_test_name = 10 [(.bhom.field_info).property = "LabTestName"];
   // Test reference (TEST_TESN).
-  string reference = 11 [(.bhom.field_info).property = "Reference"];
+  optional string reference = 11 [(.bhom.field_info).property = "Reference"];
   // Run type description, i.e. initial or reanalysis (ERES_RTYP).
-  string run_type = 12 [(.bhom.field_info).property = "RunType"];
+  optional string run_type = 12 [(.bhom.field_info).property = "RunType"];
   // Labratory test matrix (ERES_MATX).
-  string test_matrix = 13 [(.bhom.field_info).property = "TestMatrix"];
+  optional string test_matrix = 13 [(.bhom.field_info).property = "TestMatrix"];
   // Test method (ERES_METH).
-  string method = 14 [(.bhom.field_info).property = "Method"];
+  optional string method = 14 [(.bhom.field_info).property = "Method"];
   // Analysis time and date for the contaminant sample (ERES_DTIM).
   google.protobuf.Timestamp analysis_date = 15 [(.bhom.field_info).property = "AnalysisDate"];
   // Description of the specimen from the contaminant sample (SPEC_DESC).
-  string description = 16 [(.bhom.field_info).property = "Description"];
+  optional string description = 16 [(.bhom.field_info).property = "Description"];
   // Remarks about the test or specimen from the contaminant sample (ERES_REM).
-  string remarks = 17 [(.bhom.field_info).property = "Remarks"];
+  optional string remarks = 17 [(.bhom.field_info).property = "Remarks"];
   // The status of the test (TEST_STAT).
-  string test_status = 18 [(.bhom.field_info).property = "TestStatus"];
+  optional string test_status = 18 [(.bhom.field_info).property = "TestStatus"];
 }
 
 // A set of data related to triaxial tests carried out
 message Triaxial {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.Triaxial";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // Location identifier relating the borehole to the strata (LOCA_ID).
-  string id = 10 [(.bhom.field_info).property = "Id"];
+  optional string id = 10 [(.bhom.field_info).property = "Id"];
   // Depth to the top of the sample, measured from the top of the borehole (SAMP_TOP).
   double top = 11 [(.bhom.field_info).property = "Top"];  // [Length, m]
   // Depth to the top of the specimen (SPEC_DPTH).
   double specimen_depth = 12 [(.bhom.field_info).property = "SpecimenDepth"];  // [Length, m]
   // Sample Identification (SAMP_ID).
-  string sample_id = 13 [(.bhom.field_info).property = "SampleId"];
+  optional string sample_id = 13 [(.bhom.field_info).property = "SampleId"];
   // Specimen Reference (SPEC_REF).
-  string specimen_reference = 14 [(.bhom.field_info).property = "SpecimenReference"];
+  optional string specimen_reference = 14 [(.bhom.field_info).property = "SpecimenReference"];
   // Undrained shear strength at failure (TRIT_CU).
   double undrained_shear_strength = 15 [(.bhom.field_info).property = "UndrainedShearStrength"];  // [Pressure, Pa]
   // Mode of Failure (TRIT_MODE).
-  string failure_mode = 16 [(.bhom.field_info).property = "FailureMode"];
+  optional string failure_mode = 16 [(.bhom.field_info).property = "FailureMode"];
   // A list of different properties including references and results.
   repeated ITestProperties properties = 17 [(.bhom.field_info).property = "Properties"];
 }
@@ -770,27 +770,27 @@ message Triaxial {
 message TriaxialReferenceProperties {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.TriaxialReferenceProperties";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // Top of sample (SAMP_TOP).
   double top = 10 [(.bhom.field_info).property = "Top"];  // [Length, m]
   // Sample reference (SAMP_REF).
-  string reference = 11 [(.bhom.field_info).property = "Reference"];
+  optional string reference = 11 [(.bhom.field_info).property = "Reference"];
   // Sample type (SAMP_TYPE).
-  string sample_type = 12 [(.bhom.field_info).property = "SampleType"];
+  optional string sample_type = 12 [(.bhom.field_info).property = "SampleType"];
   // Comments (TRIT_REM).
-  string remarks = 13 [(.bhom.field_info).property = "Remarks"];
+  optional string remarks = 13 [(.bhom.field_info).property = "Remarks"];
   // Associated file reference (FILE_FSET).
-  string file_reference = 14 [(.bhom.field_info).property = "FileReference"];
+  optional string file_reference = 14 [(.bhom.field_info).property = "FileReference"];
 }
 
 // Properties related to the results based on the triaxial tests.
 message TriaxialResultProperties {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.TriaxialResultProperties";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -809,7 +809,7 @@ message TriaxialResultProperties {
   // Axial strain at failure (TRIT_STRN).
   double axial_strain = 16 [(.bhom.field_info).property = "AxialStrain"];  // [Strain, -]
   // Mean rate of shear (TRIT_RATE).
-  string shear_rate = 17 [(.bhom.field_info).property = "ShearRate"];
+  optional string shear_rate = 17 [(.bhom.field_info).property = "ShearRate"];
   // Failure zone water content (TRIT_FZWC).
   double failure_zone_water_content = 18 [(.bhom.field_info).property = "FailureZoneWaterContent"];  // [Ratio, -]
 }
@@ -818,7 +818,7 @@ message TriaxialResultProperties {
 message TriaxialTestProperties {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.TriaxialTestProperties";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -827,19 +827,19 @@ message TriaxialTestProperties {
   // Specimen length (TRIT_SLEN).
   double sample_length = 11 [(.bhom.field_info).property = "SampleLength"];  // [Length, m]
   // Triaxial test and/or stage reference (TRIT_TESN).
-  string triaxial_reference = 12 [(.bhom.field_info).property = "TriaxialReference"];
+  optional string triaxial_reference = 12 [(.bhom.field_info).property = "TriaxialReference"];
 }
 
 // A water strike object containing the details of the water strike based on the AGS schema.
 message WaterStrike {
   option (.bhom.message_info).csharp_type = "BH.oM.Ground.WaterStrike";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // Location identifier relating the borehole to the strata (LOCA_ID).
-  string id = 10 [(.bhom.field_info).property = "Id"];
+  optional string id = 10 [(.bhom.field_info).property = "Id"];
   // Depth to the initial water strike (WSTG_DPTH).
   double depth = 11 [(.bhom.field_info).property = "Depth"];  // [Length, m]
   // The time after strike. Note the BHoM stores time in SI units (i.e. seconds)
@@ -848,8 +848,8 @@ message WaterStrike {
   // Depth to water after TimePostStrike (WSTD_POST).
   double depth_post_strike = 13 [(.bhom.field_info).property = "DepthPostStrike"];  // [Length, m]
   // General remarks for the investigation (WSTD_REM).
-  string remarks = 14 [(.bhom.field_info).property = "Remarks"];
+  optional string remarks = 14 [(.bhom.field_info).property = "Remarks"];
   // Associated file reference including instructions and photographs (FILE_FSET).
-  string file = 15 [(.bhom.field_info).property = "File"];
+  optional string file = 15 [(.bhom.field_info).property = "File"];
 }
 

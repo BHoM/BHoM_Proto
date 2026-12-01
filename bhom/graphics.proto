@@ -20,7 +20,7 @@ message GradientOptions {
   option (.bhom.message_info).csharp_type = "BH.oM.Graphics.Colours.GradientOptions";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // Name of the GradientOption. Will be displayed for Gradient legends.
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -38,7 +38,7 @@ message GradientOptions {
 message BasicArrowMarker {
   option (.bhom.message_info).csharp_type = "BH.oM.Graphics.Components.BasicArrowMarker";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -51,14 +51,14 @@ message BasicArrowMarker {
 message Boxes {
   option (.bhom.message_info).csharp_type = "BH.oM.Graphics.Components.Boxes";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
-  string text = 10 [(.bhom.field_info).property = "Text"];
-  string colour = 11 [(.bhom.field_info).property = "Colour"];
-  string group = 12 [(.bhom.field_info).property = "Group"];
-  string group_order = 13 [(.bhom.field_info).property = "GroupOrder"];
+  optional string text = 10 [(.bhom.field_info).property = "Text"];
+  optional string colour = 11 [(.bhom.field_info).property = "Colour"];
+  optional string group = 12 [(.bhom.field_info).property = "Group"];
+  optional string group_order = 13 [(.bhom.field_info).property = "GroupOrder"];
   double padding = 14 [(.bhom.field_info).property = "Padding"];
   bool is_horizontal = 15 [(.bhom.field_info).property = "IsHorizontal"];
   repeated string groups_to_ignore = 16 [(.bhom.field_info).property = "GroupsToIgnore"];
@@ -77,14 +77,14 @@ message IMarker {
 message Links {
   option (.bhom.message_info).csharp_type = "BH.oM.Graphics.Components.Links";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
-  string text = 10 [(.bhom.field_info).property = "Text"];
-  string start = 11 [(.bhom.field_info).property = "Start"];
-  string end = 12 [(.bhom.field_info).property = "End"];
-  string colour = 13 [(.bhom.field_info).property = "Colour"];
+  optional string text = 10 [(.bhom.field_info).property = "Text"];
+  optional string start = 11 [(.bhom.field_info).property = "Start"];
+  optional string end = 12 [(.bhom.field_info).property = "End"];
+  optional string colour = 13 [(.bhom.field_info).property = "Colour"];
   IMarker marker = 14 [(.bhom.field_info).property = "Marker"];
 }
 
@@ -100,7 +100,7 @@ enum GradientCenteringOptions {
 message EntityRepresentation {
   option (.bhom.message_info).csharp_type = "BH.oM.Graphics.Fragments.EntityRepresentation";
   .bhom.geometry.ICurve boundary = 10 [(.bhom.field_info).property = "Boundary"];
-  string text = 11 [(.bhom.field_info).property = "Text"];
+  optional string text = 11 [(.bhom.field_info).property = "Text"];
   .bhom.geometry.Point text_position = 12 [(.bhom.field_info).property = "TextPosition"];
   .bhom.geometry.Vector text_direction = 13 [(.bhom.field_info).property = "TextDirection"];
   .bhom.geometry.Point incoming_relation_point = 14 [(.bhom.field_info).property = "IncomingRelationPoint"];
@@ -112,7 +112,7 @@ message EntityRepresentation {
 message GraphRepresentation {
   option (.bhom.message_info).csharp_type = "BH.oM.Graphics.Fragments.GraphRepresentation";
   repeated GroupRepresentation groups = 10 [(.bhom.field_info).property = "Groups"];
-  string text = 11 [(.bhom.field_info).property = "Text"];
+  optional string text = 11 [(.bhom.field_info).property = "Text"];
   .bhom.geometry.Point text_position = 12 [(.bhom.field_info).property = "TextPosition"];
   .bhom.geometry.Vector text_direction = 13 [(.bhom.field_info).property = "TextDirection"];
   fixed32 colour = 14 [(.bhom.field_info).property = "Colour"];  // ARGB
@@ -122,7 +122,7 @@ message GraphRepresentation {
 message GroupRepresentation {
   option (.bhom.message_info).csharp_type = "BH.oM.Graphics.Fragments.GroupRepresentation";
   .bhom.geometry.ICurve boundary = 10 [(.bhom.field_info).property = "Boundary"];
-  string text = 11 [(.bhom.field_info).property = "Text"];
+  optional string text = 11 [(.bhom.field_info).property = "Text"];
   .bhom.geometry.Point text_position = 12 [(.bhom.field_info).property = "TextPosition"];
   .bhom.geometry.Vector text_direction = 13 [(.bhom.field_info).property = "TextDirection"];
   fixed32 colour = 14 [(.bhom.field_info).property = "Colour"];  // ARGB
@@ -132,7 +132,7 @@ message GroupRepresentation {
 message RelationRepresentation {
   option (.bhom.message_info).csharp_type = "BH.oM.Graphics.Fragments.RelationRepresentation";
   repeated .bhom.geometry.ICurve curves = 10 [(.bhom.field_info).property = "Curves"];
-  string text = 11 [(.bhom.field_info).property = "Text"];
+  optional string text = 11 [(.bhom.field_info).property = "Text"];
   .bhom.geometry.Point text_position = 12 [(.bhom.field_info).property = "TextPosition"];
   .bhom.geometry.Vector text_direction = 13 [(.bhom.field_info).property = "TextDirection"];
   fixed32 colour = 14 [(.bhom.field_info).property = "Colour"];  // ARGB
@@ -141,7 +141,7 @@ message RelationRepresentation {
 message Gradient {
   option (.bhom.message_info).csharp_type = "BH.oM.Graphics.Gradient";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -161,7 +161,7 @@ message IGradient {
 message Padding {
   option (.bhom.message_info).csharp_type = "BH.oM.Graphics.Misc.Padding";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -205,7 +205,7 @@ message RenderMesh {
 message RenderMeshOptions {
   option (.bhom.message_info).csharp_type = "BH.oM.Graphics.RenderMeshOptions";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -216,7 +216,7 @@ message RenderMeshOptions {
   // Regulates the refinement of surface meshes for 2DElements.
   double element2d_refinement = 12 [(.bhom.field_info).property = "Element2DRefinement"];
   // The key of the BHoMObjects' CustomData dictionary where colour information might be found.
-  string custom_data_color_key = 13 [(.bhom.field_info).property = "CustomDataColorKey"];
+  optional string custom_data_color_key = 13 [(.bhom.field_info).property = "CustomDataColorKey"];
 }
 
 message RenderPoint {
@@ -229,13 +229,13 @@ message RenderPoint {
 message RenderText {
   option (.bhom.message_info).csharp_type = "BH.oM.Graphics.RenderText";
   // The text to render.
-  string text = 10 [(.bhom.field_info).property = "Text"];
+  optional string text = 10 [(.bhom.field_info).property = "Text"];
   // Cartesian to locate and orientate the text.
   .bhom.geometry.Cartesian cartesian = 11 [(.bhom.field_info).property = "Cartesian"];
   // Height of the text. Default is 1. Units will be determined by the setting of the user interface that renders the text.
   double height = 12 [(.bhom.field_info).property = "Height"];
   // Font used to render the text. Default is Arial.
-  string font_name = 13 [(.bhom.field_info).property = "FontName"];
+  optional string font_name = 13 [(.bhom.field_info).property = "FontName"];
   // Colour used to render the text. Default is BHoM Coral with a subtle transparency (Color.FromArgb(80, 255, 41, 105)).
   fixed32 colour = 14 [(.bhom.field_info).property = "Colour"];  // ARGB
 }
@@ -244,7 +244,7 @@ message RenderText {
 message RepresentationOptions {
   option (.bhom.message_info).csharp_type = "BH.oM.Graphics.RepresentationOptions";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -273,7 +273,7 @@ message RepresentationOptions {
 message SVGDocument {
   option (.bhom.message_info).csharp_type = "BH.oM.Graphics.SVGDocument";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -284,7 +284,7 @@ message SVGDocument {
 message SVGObject {
   option (.bhom.message_info).csharp_type = "BH.oM.Graphics.SVGObject";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -295,13 +295,13 @@ message SVGObject {
 message SVGStyle {
   option (.bhom.message_info).csharp_type = "BH.oM.Graphics.SVGStyle";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   double stroke_width = 10 [(.bhom.field_info).property = "StrokeWidth"];
-  string stroke_color = 11 [(.bhom.field_info).property = "StrokeColor"];
-  string fill_color = 12 [(.bhom.field_info).property = "FillColor"];
+  optional string stroke_color = 11 [(.bhom.field_info).property = "StrokeColor"];
+  optional string fill_color = 12 [(.bhom.field_info).property = "FillColor"];
   double stroke_opacity = 13 [(.bhom.field_info).property = "StrokeOpacity"];
   double fill_opacity = 14 [(.bhom.field_info).property = "FillOpacity"];
   repeated double stroke_dash = 15 [(.bhom.field_info).property = "StrokeDash"];
@@ -310,7 +310,7 @@ message SVGStyle {
 // Scale for mapping a continuous, quantitative input domain to a continuous output range.
 message ScaleLinear {
   option (.bhom.message_info).csharp_type = "BH.oM.Graphics.Scales.ScaleLinear";
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   .bhom.data.Domain domain = 10 [(.bhom.field_info).property = "Domain"];
   .bhom.data.Domain range = 11 [(.bhom.field_info).property = "Range"];
   bool clamp = 12 [(.bhom.field_info).property = "Clamp"];
@@ -320,7 +320,7 @@ message ScaleLinear {
 // Scale for mapping from a discrete input domain to a discrete output range.
 message ScaleOrdinal {
   option (.bhom.message_info).csharp_type = "BH.oM.Graphics.Scales.ScaleOrdinal";
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated string domain = 10 [(.bhom.field_info).property = "Domain"];
   repeated google.protobuf.Any range = 11 [(.bhom.field_info).property = "Range"];
 }
@@ -329,7 +329,7 @@ message ScaleOrdinal {
 message SteppedGradient {
   option (.bhom.message_info).csharp_type = "BH.oM.Graphics.SteppedGradient";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -342,7 +342,7 @@ message Texture {
   option (.bhom.message_info).csharp_type = "BH.oM.Graphics.Texture";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   // Name of the Texture
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -359,14 +359,14 @@ message Texture {
   // Shine factor of the material. Should be a value between 0 and 1, where 0 is no shine and 1 is full shine.
   double shine = 15 [(.bhom.field_info).property = "Shine"];
   // Optional file path to a image file to use as bitmap texture for the material.
-  string bitmap_texture = 16 [(.bhom.field_info).property = "BitmapTexture"];
+  optional string bitmap_texture = 16 [(.bhom.field_info).property = "BitmapTexture"];
 }
 
 // Scale for mapping from a discrete domain and range.
 message DependencyChart {
   option (.bhom.message_info).csharp_type = "BH.oM.Graphics.Views.DependencyChart";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -389,7 +389,7 @@ message IView {
 message ViewConfig {
   option (.bhom.message_info).csharp_type = "BH.oM.Graphics.Views.ViewConfig";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue

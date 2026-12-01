@@ -28,13 +28,13 @@ message ITestInformation {
 message EventMessage {
   option (.bhom.message_info).csharp_type = "BH.oM.Test.Results.EventMessage";
   // Message raised during the execution.
-  string message = 10 [(.bhom.field_info).property = "Message"];
+  optional string message = 10 [(.bhom.field_info).property = "Message"];
   // Severity of the message.
   TestStatus status = 11 [(.bhom.field_info).property = "Status"];
   // Provides the UTC time of when the event was raised.
   google.protobuf.Timestamp utc_time = 12 [(.bhom.field_info).property = "UTCTime"];
   // Original location where the event was generated.
-  string stack_trace = 13 [(.bhom.field_info).property = "StackTrace"];
+  optional string stack_trace = 13 [(.bhom.field_info).property = "StackTrace"];
 }
 
 message InputOutputComparison {
@@ -59,7 +59,7 @@ message InputOutputComparisonDiffing {
   // The set the result belongs to.
   google.protobuf.Any result_case = 11 [(.bhom.field_info).property = "ResultCase"];  // any IComparable: a message, or a google.protobuf wrapper for single values
   // The name of the evaluated property
-  string property_id = 12 [(.bhom.field_info).property = "PropertyId"];
+  optional string property_id = 12 [(.bhom.field_info).property = "PropertyId"];
   // The type of the object being evaluated.
   string object_type = 13 [(.bhom.field_info).property = "ObjectType"];  // C# type full name
   double time_step = 14 [(.bhom.field_info).property = "TimeStep"];
@@ -99,7 +99,7 @@ message InputOutputComparisonSummary {
   // Number of times a particular difference has been registred.
   int32 occurrences = 15 [(.bhom.field_info).property = "Occurrences"];
   // The name of the evaluated property. Only applicable for ResultType 'Difference'.
-  string property_id = 16 [(.bhom.field_info).property = "PropertyId"];
+  optional string property_id = 16 [(.bhom.field_info).property = "PropertyId"];
   // Average difference between the input and returned item. Only applicable for Results of type 'Difference' for numerical values.
   double average_difference = 17 [(.bhom.field_info).property = "AverageDifference"];
   // Maximum difference between the input and returned item. Only applicable for Results of type 'Difference' for numerical values.
@@ -127,11 +127,11 @@ message InputOutputDifference {
   // The type of the object being evaluated.
   string object_type = 12 [(.bhom.field_info).property = "ObjectType"];  // C# type full name
   // The name of the evaluated property. Empty if result type is Equal or Exception.
-  string property_id = 13 [(.bhom.field_info).property = "PropertyId"];
+  optional string property_id = 13 [(.bhom.field_info).property = "PropertyId"];
   // The value of the property on input as a string. Empty if result type is Equal or Exception.
-  string input_item = 14 [(.bhom.field_info).property = "InputItem"];
+  optional string input_item = 14 [(.bhom.field_info).property = "InputItem"];
   // The returned value of the property as a string. Empty if result type is Equal or Exception.
-  string returned_item = 15 [(.bhom.field_info).property = "ReturnedItem"];
+  optional string returned_item = 15 [(.bhom.field_info).property = "ReturnedItem"];
   // Time of the results creation as OADate
   double time_step = 16 [(.bhom.field_info).property = "TimeStep"];
 }
@@ -139,17 +139,17 @@ message InputOutputDifference {
 message TestResult {
   option (.bhom.message_info).csharp_type = "BH.oM.Test.Results.TestResult";
   // Describes the focus of the test that this Test Result answers. This is typically for CI processes but should be human readable for ease of use.
-  string description = 10 [(.bhom.field_info).property = "Description"];
+  optional string description = 10 [(.bhom.field_info).property = "Description"];
   // States whether the test was a success or not. Defaults to Error to ensure any defaults are investigated appropriately.
   TestStatus status = 11 [(.bhom.field_info).property = "Status"];
   // Information generated during the test.
   repeated ITestInformation information = 12 [(.bhom.field_info).property = "Information"];
   // A human readable message explaining why this Test Result has turned out the way it has, with potential solutions or links to associated wiki pages.
-  string message = 13 [(.bhom.field_info).property = "Message"];
+  optional string message = 13 [(.bhom.field_info).property = "Message"];
   // Provides the UTC time of when the Test Result was executed.
   google.protobuf.Timestamp utc_time = 14 [(.bhom.field_info).property = "UTCTime"];
   // Machine readable identifier for the Test Result.
-  string id = 15 [(.bhom.field_info).property = "ID"];
+  optional string id = 15 [(.bhom.field_info).property = "ID"];
 }
 
 // Defines the status of the Test Information. Designed to be very clear, concrete statuses, with minimal ambiguity.
@@ -164,7 +164,7 @@ enum TestStatus {
 message TestData {
   option (.bhom.message_info).csharp_type = "BH.oM.Test.UnitTests.TestData";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -180,7 +180,7 @@ message TestData {
 message UnitTest {
   option (.bhom.message_info).csharp_type = "BH.oM.Test.UnitTests.UnitTest";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue

@@ -11,12 +11,12 @@ import "google/protobuf/any.proto";
 message BlockNode {
   option (.bhom.message_info).csharp_type = "BH.oM.Programming.BlockNode";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   repeated INode internal_nodes = 10 [(.bhom.field_info).property = "InternalNodes"];
-  string description = 11 [(.bhom.field_info).property = "Description"];
+  optional string description = 11 [(.bhom.field_info).property = "Description"];
   repeated DataParam outputs = 12 [(.bhom.field_info).property = "Outputs"];
   repeated ReceiverParam inputs = 13 [(.bhom.field_info).property = "Inputs"];
   bool is_inline = 14 [(.bhom.field_info).property = "IsInline"];
@@ -27,7 +27,7 @@ message BlockNode {
 message ClusterContent {
   option (.bhom.message_info).csharp_type = "BH.oM.Programming.ClusterContent";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -41,12 +41,12 @@ message ClusterContent {
 message ClusterNode {
   option (.bhom.message_info).csharp_type = "BH.oM.Programming.ClusterNode";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   ClusterContent content = 10 [(.bhom.field_info).property = "Content"];
-  string description = 11 [(.bhom.field_info).property = "Description"];
+  optional string description = 11 [(.bhom.field_info).property = "Description"];
   repeated DataParam outputs = 12 [(.bhom.field_info).property = "Outputs"];
   repeated ReceiverParam inputs = 13 [(.bhom.field_info).property = "Inputs"];
   bool is_inline = 14 [(.bhom.field_info).property = "IsInline"];
@@ -57,14 +57,14 @@ message ClusterNode {
 message ConstructorNode {
   option (.bhom.message_info).csharp_type = "BH.oM.Programming.ConstructorNode";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // Constructor is not exchanged: System.Reflection.ConstructorInfo has no protobuf equivalent.
   reserved 10;
   option (.bhom.message_info).reserved_member = "Constructor=10";
-  string description = 11 [(.bhom.field_info).property = "Description"];
+  optional string description = 11 [(.bhom.field_info).property = "Description"];
   repeated ReceiverParam inputs = 12 [(.bhom.field_info).property = "Inputs"];
   repeated DataParam outputs = 13 [(.bhom.field_info).property = "Outputs"];
   bool is_inline = 14 [(.bhom.field_info).property = "IsInline"];
@@ -75,11 +75,11 @@ message ConstructorNode {
 message CustomObjectNode {
   option (.bhom.message_info).csharp_type = "BH.oM.Programming.CustomObjectNode";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
-  string description = 10 [(.bhom.field_info).property = "Description"];
+  optional string description = 10 [(.bhom.field_info).property = "Description"];
   repeated ReceiverParam inputs = 11 [(.bhom.field_info).property = "Inputs"];
   repeated DataParam outputs = 12 [(.bhom.field_info).property = "Outputs"];
   bool is_inline = 13 [(.bhom.field_info).property = "IsInline"];
@@ -90,7 +90,7 @@ message CustomObjectNode {
 message DataParam {
   option (.bhom.message_info).csharp_type = "BH.oM.Programming.DataParam";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -99,18 +99,18 @@ message DataParam {
   repeated string target_ids = 11 [(.bhom.field_info).property = "TargetIds"];
   // Type of data expected by this parameter.
   string data_type = 12 [(.bhom.field_info).property = "DataType"];  // C# type full name
-  string description = 13 [(.bhom.field_info).property = "Description"];
+  optional string description = 13 [(.bhom.field_info).property = "Description"];
 }
 
 // A syntax node corresponding to a call to the BHoM Explode method/component.
 message ExplodeNode {
   option (.bhom.message_info).csharp_type = "BH.oM.Programming.ExplodeNode";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
-  string description = 10 [(.bhom.field_info).property = "Description"];
+  optional string description = 10 [(.bhom.field_info).property = "Description"];
   repeated ReceiverParam inputs = 11 [(.bhom.field_info).property = "Inputs"];
   repeated DataParam outputs = 12 [(.bhom.field_info).property = "Outputs"];
   bool is_inline = 13 [(.bhom.field_info).property = "IsInline"];
@@ -121,11 +121,11 @@ message ExplodeNode {
 message GetPropertyNode {
   option (.bhom.message_info).csharp_type = "BH.oM.Programming.GetPropertyNode";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
-  string description = 10 [(.bhom.field_info).property = "Description"];
+  optional string description = 10 [(.bhom.field_info).property = "Description"];
   repeated ReceiverParam inputs = 11 [(.bhom.field_info).property = "Inputs"];
   repeated DataParam outputs = 12 [(.bhom.field_info).property = "Outputs"];
   bool is_inline = 13 [(.bhom.field_info).property = "IsInline"];
@@ -158,12 +158,12 @@ message INode {
 message InitialiserNode {
   option (.bhom.message_info).csharp_type = "BH.oM.Programming.InitialiserNode";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   string object_type = 10 [(.bhom.field_info).property = "ObjectType"];  // C# type full name
-  string description = 11 [(.bhom.field_info).property = "Description"];
+  optional string description = 11 [(.bhom.field_info).property = "Description"];
   repeated ReceiverParam inputs = 12 [(.bhom.field_info).property = "Inputs"];
   repeated DataParam outputs = 13 [(.bhom.field_info).property = "Outputs"];
   bool is_inline = 14 [(.bhom.field_info).property = "IsInline"];
@@ -174,12 +174,12 @@ message InitialiserNode {
 message LibraryNode {
   option (.bhom.message_info).csharp_type = "BH.oM.Programming.LibraryNode";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
-  string source_file = 10 [(.bhom.field_info).property = "SourceFile"];
-  string description = 11 [(.bhom.field_info).property = "Description"];
+  optional string source_file = 10 [(.bhom.field_info).property = "SourceFile"];
+  optional string description = 11 [(.bhom.field_info).property = "Description"];
   repeated ReceiverParam inputs = 12 [(.bhom.field_info).property = "Inputs"];
   repeated DataParam outputs = 13 [(.bhom.field_info).property = "Outputs"];
   bool is_inline = 14 [(.bhom.field_info).property = "IsInline"];
@@ -190,12 +190,12 @@ message LibraryNode {
 message LoopNode {
   option (.bhom.message_info).csharp_type = "BH.oM.Programming.LoopNode";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   repeated INode internal_nodes = 10 [(.bhom.field_info).property = "InternalNodes"];
-  string description = 11 [(.bhom.field_info).property = "Description"];
+  optional string description = 11 [(.bhom.field_info).property = "Description"];
   repeated DataParam outputs = 12 [(.bhom.field_info).property = "Outputs"];
   repeated ReceiverParam inputs = 13 [(.bhom.field_info).property = "Inputs"];
   bool is_inline = 14 [(.bhom.field_info).property = "IsInline"];
@@ -206,14 +206,14 @@ message LoopNode {
 message MethodNode {
   option (.bhom.message_info).csharp_type = "BH.oM.Programming.MethodNode";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // Method is not exchanged: System.Reflection.MethodInfo has no protobuf equivalent.
   reserved 10;
   option (.bhom.message_info).reserved_member = "Method=10";
-  string description = 11 [(.bhom.field_info).property = "Description"];
+  optional string description = 11 [(.bhom.field_info).property = "Description"];
   repeated ReceiverParam inputs = 12 [(.bhom.field_info).property = "Inputs"];
   repeated DataParam outputs = 13 [(.bhom.field_info).property = "Outputs"];
   bool is_inline = 14 [(.bhom.field_info).property = "IsInline"];
@@ -224,11 +224,11 @@ message MethodNode {
 message NodeGroup {
   option (.bhom.message_info).csharp_type = "BH.oM.Programming.NodeGroup";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
-  string description = 10 [(.bhom.field_info).property = "Description"];
+  optional string description = 10 [(.bhom.field_info).property = "Description"];
   repeated string node_ids = 11 [(.bhom.field_info).property = "NodeIds"];
   repeated NodeGroup internal_groups = 12 [(.bhom.field_info).property = "InternalGroups"];
 }
@@ -237,11 +237,11 @@ message NodeGroup {
 message ParamNode {
   option (.bhom.message_info).csharp_type = "BH.oM.Programming.ParamNode";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
-  string description = 10 [(.bhom.field_info).property = "Description"];
+  optional string description = 10 [(.bhom.field_info).property = "Description"];
   repeated ReceiverParam inputs = 11 [(.bhom.field_info).property = "Inputs"];
   repeated DataParam outputs = 12 [(.bhom.field_info).property = "Outputs"];
   bool is_inline = 13 [(.bhom.field_info).property = "IsInline"];
@@ -252,7 +252,7 @@ message ParamNode {
 message ReceiverParam {
   option (.bhom.message_info).csharp_type = "BH.oM.Programming.ReceiverParam";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -260,7 +260,7 @@ message ReceiverParam {
   string source_id = 10 [(.bhom.field_info).property = "SourceId"];
   // Type of data expected by this parameter.
   string data_type = 11 [(.bhom.field_info).property = "DataType"];  // C# type full name
-  string description = 12 [(.bhom.field_info).property = "Description"];
+  optional string description = 12 [(.bhom.field_info).property = "Description"];
   google.protobuf.Any default_value = 13 [(.bhom.field_info).property = "DefaultValue"];
 }
 
@@ -268,11 +268,11 @@ message ReceiverParam {
 message SetPropertyNode {
   option (.bhom.message_info).csharp_type = "BH.oM.Programming.SetPropertyNode";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
-  string description = 10 [(.bhom.field_info).property = "Description"];
+  optional string description = 10 [(.bhom.field_info).property = "Description"];
   repeated ReceiverParam inputs = 11 [(.bhom.field_info).property = "Inputs"];
   repeated DataParam outputs = 12 [(.bhom.field_info).property = "Outputs"];
   bool is_inline = 13 [(.bhom.field_info).property = "IsInline"];
@@ -283,12 +283,12 @@ message SetPropertyNode {
 message TypeNode {
   option (.bhom.message_info).csharp_type = "BH.oM.Programming.TypeNode";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   string type = 10 [(.bhom.field_info).property = "Type"];  // C# type full name
-  string description = 11 [(.bhom.field_info).property = "Description"];
+  optional string description = 11 [(.bhom.field_info).property = "Description"];
   repeated ReceiverParam inputs = 12 [(.bhom.field_info).property = "Inputs"];
   repeated DataParam outputs = 13 [(.bhom.field_info).property = "Outputs"];
   bool is_inline = 14 [(.bhom.field_info).property = "IsInline"];

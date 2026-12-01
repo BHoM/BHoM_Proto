@@ -25,7 +25,7 @@ enum Frequency {
 message Panel {
   option (.bhom.message_info).csharp_type = "BH.oM.Acoustic.Panel";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -37,7 +37,7 @@ message Panel {
 message RT60 {
   option (.bhom.message_info).csharp_type = "BH.oM.Acoustic.RT60";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -50,7 +50,7 @@ message RT60 {
 message Rasti {
   option (.bhom.message_info).csharp_type = "BH.oM.Acoustic.Rasti";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -63,7 +63,7 @@ message Rasti {
 message Ray {
   option (.bhom.message_info).csharp_type = "BH.oM.Acoustic.Ray";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -76,12 +76,12 @@ message Ray {
 message Receiver {
   option (.bhom.message_info).csharp_type = "BH.oM.Acoustic.Receiver";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   .bhom.geometry.Point location = 10 [(.bhom.field_info).property = "Location"];
-  string category = 11 [(.bhom.field_info).property = "Category"];
+  optional string category = 11 [(.bhom.field_info).property = "Category"];
   int32 receiver_id = 12 [(.bhom.field_info).property = "ReceiverID"];
 }
 
@@ -89,7 +89,7 @@ message Receiver {
 message Room {
   option (.bhom.message_info).csharp_type = "BH.oM.Acoustic.Room";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -98,9 +98,9 @@ message Room {
   double volume = 12 [(.bhom.field_info).property = "Volume"];
   repeated Receiver samples = 13 [(.bhom.field_info).property = "Samples"];
   // This specifies the list of spaces associated with a particular occupant activity's acoustic criteria.
-  string acoustic_zone = 14 [(.bhom.field_info).property = "AcousticZone"];
+  optional string acoustic_zone = 14 [(.bhom.field_info).property = "AcousticZone"];
   // This specifies the list of spaces associated with similar Public Address and Voice Alarm devices
-  string public_address_voice_alarm_zone = 15 [(.bhom.field_info).property = "PublicAddressVoiceAlarmZone"];
+  optional string public_address_voice_alarm_zone = 15 [(.bhom.field_info).property = "PublicAddressVoiceAlarmZone"];
   // This acoustic requirement specificies the maximum equivalent continuous noise level of a time-varying noise (LAeq,T) within a space. This metric is usually composed of noise from many sources, near and far and is measured in A-weighted decibels (dBA).
   int32 average_internal_ambient_noise_level_requirement = 16 [(.bhom.field_info).property = "AverageInternalAmbientNoiseLevelRequirement"];
   // This acoustic requirement specifies the maximum sound pressure level within a space (LAF,max). It is typically measured using the fast time constant in A-weighted decibels (dBA).
@@ -114,7 +114,7 @@ message Room {
   // Speech transmission index (STI) is a metric that represents the transmission quality of speech with respect to intelligibility by a speech transmission channel. This acoustic requirement specifies the minimum STI ranging between 0 and 1.
   double speech_transmition_index = 21 [(.bhom.field_info).property = "SpeechTransmitionIndex"];
   // This specifies the acoustic privacy requirements of a space. Acoustic privacy for a space is rated according to the noise sensitivity of a receiving room and the level of activity noise within a source room. It is typically denoted by terms Not Private, Moderate and Confidential, and is used to determine the suitable level of sound insulation (DnT,w) for partitions between spaces.
-  string privacy_requirement = 22 [(.bhom.field_info).property = "PrivacyRequirement"];
+  optional string privacy_requirement = 22 [(.bhom.field_info).property = "PrivacyRequirement"];
   // This acoustic criterion specifies the minimum sound pressure level required at an audience plane from a Public Address or Voice Alarm system, in decibels.
   int32 minimum_sound_pressure_level = 23 [(.bhom.field_info).property = "MinimumSoundPressureLevel"];
   // This acoustic criterion specifies the minimum coverage area of an audience plane that must attain the Public Address or Voice Alarm MinimumSoundPressureLevel requirement. Typically given as a proportion, input a requirement value between 0-1. e.g. 80% coverage = 0.8.
@@ -126,7 +126,7 @@ message Room {
 message SnRatio {
   option (.bhom.message_info).csharp_type = "BH.oM.Acoustic.SnRatio";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -139,7 +139,7 @@ message SnRatio {
 message SoundLevel {
   option (.bhom.message_info).csharp_type = "BH.oM.Acoustic.SoundLevel";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -152,14 +152,14 @@ message SoundLevel {
 message Speaker {
   option (.bhom.message_info).csharp_type = "BH.oM.Acoustic.Speaker";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   .bhom.geometry.Point location = 10 [(.bhom.field_info).property = "Location"];
   .bhom.geometry.Vector direction = 11 [(.bhom.field_info).property = "Direction"];
   double emissive_level = 12 [(.bhom.field_info).property = "EmissiveLevel"];
-  string category = 13 [(.bhom.field_info).property = "Category"];
+  optional string category = 13 [(.bhom.field_info).property = "Category"];
   int32 speaker_id = 14 [(.bhom.field_info).property = "SpeakerID"];
   repeated FrequencyToDoubleEntry gains = 15 [(.bhom.field_info).property = "Gains"];
   // Directivity is not exchanged: System.Double[] has no protobuf equivalent.

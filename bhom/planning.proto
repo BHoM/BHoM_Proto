@@ -11,13 +11,13 @@ import "google/protobuf/timestamp.proto";
 message Branch {
   option (.bhom.message_info).csharp_type = "BH.oM.Planning.Branch";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
-  string last_pusher = 10 [(.bhom.field_info).property = "LastPusher"];
-  string title = 11 [(.bhom.field_info).property = "Title"];
-  string repo_name = 12 [(.bhom.field_info).property = "RepoName"];
+  optional string last_pusher = 10 [(.bhom.field_info).property = "LastPusher"];
+  optional string title = 11 [(.bhom.field_info).property = "Title"];
+  optional string repo_name = 12 [(.bhom.field_info).property = "RepoName"];
   bool protected = 13 [(.bhom.field_info).property = "Protected"];
   google.protobuf.Timestamp last_commit_date = 14 [(.bhom.field_info).property = "LastCommitDate"];
 }
@@ -25,25 +25,25 @@ message Branch {
 message CodeAssembly {
   option (.bhom.message_info).csharp_type = "BH.oM.Planning.CodeAssembly";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
-  string repository = 10 [(.bhom.field_info).property = "Repository"];
+  optional string repository = 10 [(.bhom.field_info).property = "Repository"];
   repeated string references = 11 [(.bhom.field_info).property = "References"];
 }
 
 message Commit {
   option (.bhom.message_info).csharp_type = "BH.oM.Planning.Commit";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
-  string repo_name = 10 [(.bhom.field_info).property = "RepoName"];
+  optional string repo_name = 10 [(.bhom.field_info).property = "RepoName"];
   google.protobuf.Timestamp date = 11 [(.bhom.field_info).property = "Date"];
-  string author = 12 [(.bhom.field_info).property = "Author"];
-  string committer = 13 [(.bhom.field_info).property = "Committer"];
+  optional string author = 12 [(.bhom.field_info).property = "Author"];
+  optional string committer = 13 [(.bhom.field_info).property = "Committer"];
   int32 additions = 14 [(.bhom.field_info).property = "Additions"];
   int32 deletions = 15 [(.bhom.field_info).property = "Deletions"];
   int32 total_changes = 16 [(.bhom.field_info).property = "TotalChanges"];
@@ -52,7 +52,7 @@ message Commit {
 message ConstructionPhase {
   option (.bhom.message_info).csharp_type = "BH.oM.Planning.ConstructionPhase";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -63,20 +63,20 @@ message ConstructionPhase {
 message Issue {
   option (.bhom.message_info).csharp_type = "BH.oM.Planning.Issue";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
-  string creator = 10 [(.bhom.field_info).property = "Creator"];
+  optional string creator = 10 [(.bhom.field_info).property = "Creator"];
   repeated string assignees = 11 [(.bhom.field_info).property = "Assignees"];
-  string title = 12 [(.bhom.field_info).property = "Title"];
-  string repo_name = 13 [(.bhom.field_info).property = "RepoName"];
+  optional string title = 12 [(.bhom.field_info).property = "Title"];
+  optional string repo_name = 13 [(.bhom.field_info).property = "RepoName"];
   int32 number = 14 [(.bhom.field_info).property = "Number"];
   google.protobuf.Timestamp creation_date = 15 [(.bhom.field_info).property = "CreationDate"];
-  string milestone_name = 16 [(.bhom.field_info).property = "MilestoneName"];
+  optional string milestone_name = 16 [(.bhom.field_info).property = "MilestoneName"];
   bool pull_requested = 17 [(.bhom.field_info).property = "PullRequested"];
   repeated string labels = 18 [(.bhom.field_info).property = "Labels"];
-  string url = 19 [(.bhom.field_info).property = "Url"];
+  optional string url = 19 [(.bhom.field_info).property = "Url"];
 }
 
 enum ItemState {
@@ -88,41 +88,41 @@ enum ItemState {
 message Label {
   option (.bhom.message_info).csharp_type = "BH.oM.Planning.Label";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
-  string colour = 10 [(.bhom.field_info).property = "Colour"];
+  optional string colour = 10 [(.bhom.field_info).property = "Colour"];
 }
 
 message Milestone {
   option (.bhom.message_info).csharp_type = "BH.oM.Planning.Milestone";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   optional google.protobuf.Timestamp due_on = 10 [(.bhom.field_info).property = "DueOn"];
   ItemState state = 11 [(.bhom.field_info).property = "State"];
-  string description = 12 [(.bhom.field_info).property = "Description"];
+  optional string description = 12 [(.bhom.field_info).property = "Description"];
 }
 
 message PullRequest {
   option (.bhom.message_info).csharp_type = "BH.oM.Planning.PullRequest";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
-  string creator = 10 [(.bhom.field_info).property = "Creator"];
-  string title = 11 [(.bhom.field_info).property = "Title"];
-  string body = 12 [(.bhom.field_info).property = "Body"];
-  string html_url = 13 [(.bhom.field_info).property = "HtmlUrl"];
-  string repo_name = 14 [(.bhom.field_info).property = "RepoName"];
-  string branch_name = 15 [(.bhom.field_info).property = "BranchName"];
+  optional string creator = 10 [(.bhom.field_info).property = "Creator"];
+  optional string title = 11 [(.bhom.field_info).property = "Title"];
+  optional string body = 12 [(.bhom.field_info).property = "Body"];
+  optional string html_url = 13 [(.bhom.field_info).property = "HtmlUrl"];
+  optional string repo_name = 14 [(.bhom.field_info).property = "RepoName"];
+  optional string branch_name = 15 [(.bhom.field_info).property = "BranchName"];
   int32 number = 16 [(.bhom.field_info).property = "Number"];
   google.protobuf.Timestamp creation_date = 17 [(.bhom.field_info).property = "CreationDate"];
-  string milestone_name = 18 [(.bhom.field_info).property = "MilestoneName"];
+  optional string milestone_name = 18 [(.bhom.field_info).property = "MilestoneName"];
   int32 additions = 19 [(.bhom.field_info).property = "Additions"];
   int32 deletions = 20 [(.bhom.field_info).property = "Deletions"];
   repeated string reviewers = 21 [(.bhom.field_info).property = "Reviewers"];
@@ -131,7 +131,7 @@ message PullRequest {
 message Repository {
   option (.bhom.message_info).csharp_type = "BH.oM.Planning.Repository";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue

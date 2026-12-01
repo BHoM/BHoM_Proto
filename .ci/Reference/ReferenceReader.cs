@@ -117,7 +117,9 @@ namespace BH.Test.Proto
             // proto3: an absent field means the default value, which may differ from the C# default of the property.
             foreach (PropertyInfo property in fields.Values.Select(f => f.Property).Where(p => !values.ContainsKey(p)))
             {
-                if (ProtocolDefault(property.PropertyType, out object value))
+                if (property.PropertyType == typeof(string) && fields.Values.Any(f => f.Property == property && ProtoSchema.IsOptional(f.Field)))
+                    values[property] = null; // An absent optional string is null.
+                else if (ProtocolDefault(property.PropertyType, out object value))
                     values[property] = value;
             }
 

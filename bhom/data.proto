@@ -35,7 +35,7 @@ message DomainBox {
 message Table {
   option (.bhom.message_info).csharp_type = "BH.oM.Data.Collections.Table";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -64,7 +64,7 @@ enum Confidence {
 message Dataset {
   option (.bhom.message_info).csharp_type = "BH.oM.Data.Library.Dataset";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
@@ -83,32 +83,32 @@ message LibrarySettings {
 message Source {
   option (.bhom.message_info).csharp_type = "BH.oM.Data.Library.Source";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
-  string name = 2 [(.bhom.field_info).property = "Name"];
+  optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
   repeated string tags = 4 [(.bhom.field_info).property = "Tags"];  // unique values
   map<string, google.protobuf.Any> custom_data = 5 [(.bhom.field_info).property = "CustomData"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
   // Hyperlink or file path to where the source information used can be found.
-  string source_link = 10 [(.bhom.field_info).property = "SourceLink"];
+  optional string source_link = 10 [(.bhom.field_info).property = "SourceLink"];
   // Title of the source. For example Book title, Paper title, Code title etc.
-  string title = 11 [(.bhom.field_info).property = "Title"];
+  optional string title = 11 [(.bhom.field_info).property = "Title"];
   // Author of the source.
-  string author = 12 [(.bhom.field_info).property = "Author"];
+  optional string author = 12 [(.bhom.field_info).property = "Author"];
   // Table, figure or code reference etc.
-  string item_reference = 13 [(.bhom.field_info).property = "ItemReference"];
+  optional string item_reference = 13 [(.bhom.field_info).property = "ItemReference"];
   // Version or edition of the source.
-  string version = 14 [(.bhom.field_info).property = "Version"];
+  optional string version = 14 [(.bhom.field_info).property = "Version"];
   // Publisher of the source.
-  string publisher = 15 [(.bhom.field_info).property = "Publisher"];
+  optional string publisher = 15 [(.bhom.field_info).property = "Publisher"];
   // Schema of the source.
-  string schema = 16 [(.bhom.field_info).property = "Schema"];
+  optional string schema = 16 [(.bhom.field_info).property = "Schema"];
   // Language of the source.
-  string language = 17 [(.bhom.field_info).property = "Language"];
+  optional string language = 17 [(.bhom.field_info).property = "Language"];
   // Country/Region of the source.
-  string location = 18 [(.bhom.field_info).property = "Location"];
+  optional string location = 18 [(.bhom.field_info).property = "Location"];
   // Any applicable copyright information associated with the source.
-  string copyright = 19 [(.bhom.field_info).property = "Copyright"];
+  optional string copyright = 19 [(.bhom.field_info).property = "Copyright"];
   // Contributors to the source.
-  string contributors = 20 [(.bhom.field_info).property = "Contributors"];
+  optional string contributors = 20 [(.bhom.field_info).property = "Contributors"];
   // Level of confidence of the data related to the source.
   Confidence confidence = 21 [(.bhom.field_info).property = "Confidence"];
 }
@@ -120,12 +120,12 @@ message BatchRequest {
 
 message CustomRequest {
   option (.bhom.message_info).csharp_type = "BH.oM.Data.Requests.CustomRequest";
-  string body = 10 [(.bhom.field_info).property = "Body"];
+  optional string body = 10 [(.bhom.field_info).property = "Body"];
 }
 
 message FilterRequest {
   option (.bhom.message_info).csharp_type = "BH.oM.Data.Requests.FilterRequest";
-  string tag = 10 [(.bhom.field_info).property = "Tag"];
+  optional string tag = 10 [(.bhom.field_info).property = "Tag"];
   string type = 11 [(.bhom.field_info).property = "Type"];  // C# type full name
   map<string, google.protobuf.Any> equalities = 12 [(.bhom.field_info).property = "Equalities"];  // values are BHoM messages, google.protobuf wrappers, or google.protobuf.Struct/ListValue
 }
