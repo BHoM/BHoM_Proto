@@ -322,17 +322,22 @@ namespace BH.Test.Proto
             Directory.CreateDirectory(Path.GetDirectoryName(output));
 
             // Same order as the generation: options.proto first, then the other files by path.
-            List<string> files = Directory.GetFiles(Path.Combine(RootFolder, Config.RootPackage), "*.proto")
+            string optionsFile = Config.RootPackage + "/options.proto";
+            List<string> files = Directory.GetFiles(Path.Combine(RootFolder, Config.RootPackage), "*.proto", SearchOption.AllDirectories)
                 .Select(f => Path.GetRelativePath(RootFolder, f).Replace('\\', '/'))
-                .OrderBy(f => f.EndsWith("/options.proto") ? 0 : 1)
+                .OrderBy(f => f == optionsFile ? 0 : 1)
                 .ThenBy(f => f, StringComparer.Ordinal)
                 .ToList();
+
+            // One file per type gives too many paths for a command line: protoc reads them from a response file, one argument per line.
+            string arguments = Path.Combine(Path.GetDirectoryName(output), "protoc.args");
+            File.WriteAllLines(arguments, new[] { "-I.", "-I" + include, "--include_imports", "--descriptor_set_out=" + output }.Concat(files));
 
             ProcessStartInfo startInfo = new ProcessStartInfo
             {
                 FileName = protoc,
                 WorkingDirectory = RootFolder,
-                Arguments = $"-I . -I \"{include}\" --include_imports --descriptor_set_out=\"{output}\" {string.Join(" ", files)}",
+                Arguments = $"\"@{arguments}\"",
                 RedirectStandardError = true,
                 RedirectStandardOutput = true,
                 UseShellExecute = false
