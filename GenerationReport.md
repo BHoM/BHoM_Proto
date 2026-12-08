@@ -112,8 +112,7 @@ BHoM version: 10.0 (BHoM.dll 10.0.0.0), also in `bhom/options.proto` as the `sch
 | `bhom.structure.constraints` | `bhom/structure/constraints` | 6 | 6 | Structure_oM |
 | `bhom.structure.design` | `bhom/structure/design` | 4 | 4 | Structure_oM |
 | `bhom.structure.elements` | `bhom/structure/elements` | 21 | 21 | BHoM, Structure_oM |
-| `bhom.structure.floor_system` | `bhom/structure/floor_system` | 31 | 31 | Structure_oM |
-| `bhom.structure.floor_system.floor_configurations` | `bhom/structure/floor_system/floor_configurations` | 4 | 4 | Structure_oM |
+| `bhom.structure.floor_system` | `bhom/structure/floor_system` | 35 | 35 | Structure_oM |
 | `bhom.structure.fragments` | `bhom/structure/fragments` | 4 | 4 | Structure_oM |
 | `bhom.structure.loads` | `bhom/structure/loads` | 28 | 30 | Structure_oM |
 | `bhom.structure.material_fragments` | `bhom/structure/material_fragments` | 15 | 15 | Structure_oM |

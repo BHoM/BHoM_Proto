@@ -6,10 +6,10 @@ package bhom.structure.floor_system;
 
 import "bhom/options.proto";
 import "bhom/structure/floor_system/composite_steel_infill_beams.proto";
-import "bhom/structure/floor_system/floor_configurations/hybrid_concrete_on_timber.proto";
-import "bhom/structure/floor_system/floor_configurations/hybrid_timber_on_concrete.proto";
-import "bhom/structure/floor_system/floor_configurations/hybrid_timber_on_concrete_and_timber.proto";
-import "bhom/structure/floor_system/floor_configurations/hybrid_timber_on_steel.proto";
+import "bhom/structure/floor_system/hybrid_concrete_on_timber.proto";
+import "bhom/structure/floor_system/hybrid_timber_on_concrete.proto";
+import "bhom/structure/floor_system/hybrid_timber_on_concrete_and_timber.proto";
+import "bhom/structure/floor_system/hybrid_timber_on_steel.proto";
 import "bhom/structure/floor_system/in_situ_concrete_frame.proto";
 import "bhom/structure/floor_system/one_way_biscuit_slab.proto";
 import "bhom/structure/floor_system/one_way_hollowcore_slab.proto";
@@ -31,10 +31,10 @@ message IFloorConfiguration {
   option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.IFloorConfiguration";
   oneof value {
     .bhom.structure.floor_system.CompositeSteelInfillBeams composite_steel_infill_beams = 1;
-    .bhom.structure.floor_system.floor_configurations.HybridConcreteOnTimber hybrid_concrete_on_timber = 2;
-    .bhom.structure.floor_system.floor_configurations.HybridTimberOnConcrete hybrid_timber_on_concrete = 3;
-    .bhom.structure.floor_system.floor_configurations.HybridTimberOnConcreteAndTimber hybrid_timber_on_concrete_and_timber = 4;
-    .bhom.structure.floor_system.floor_configurations.HybridTimberOnSteel hybrid_timber_on_steel = 5;
+    .bhom.structure.floor_system.HybridConcreteOnTimber hybrid_concrete_on_timber = 20;
+    .bhom.structure.floor_system.HybridTimberOnConcrete hybrid_timber_on_concrete = 21;
+    .bhom.structure.floor_system.HybridTimberOnConcreteAndTimber hybrid_timber_on_concrete_and_timber = 22;
+    .bhom.structure.floor_system.HybridTimberOnSteel hybrid_timber_on_steel = 23;
     .bhom.structure.floor_system.InSituConcreteFrame in_situ_concrete_frame = 6;
     .bhom.structure.floor_system.OneWayBiscuitSlab one_way_biscuit_slab = 7;
     .bhom.structure.floor_system.OneWayHollowcoreSlab one_way_hollowcore_slab = 8;
@@ -50,5 +50,13 @@ message IFloorConfiguration {
     .bhom.structure.floor_system.TimberJoistFloor timber_joist_floor = 18;
     .bhom.structure.floor_system.WaffleSlab waffle_slab = 19;
   }
+  reserved 2;
+  option (.bhom.message_info).reserved_member = "BH.oM.Structure.FloorSystem.FloorConfigurations.HybridConcreteOnTimber=2";
+  reserved 3;
+  option (.bhom.message_info).reserved_member = "BH.oM.Structure.FloorSystem.FloorConfigurations.HybridTimberOnConcrete=3";
+  reserved 4;
+  option (.bhom.message_info).reserved_member = "BH.oM.Structure.FloorSystem.FloorConfigurations.HybridTimberOnConcreteAndTimber=4";
+  reserved 5;
+  option (.bhom.message_info).reserved_member = "BH.oM.Structure.FloorSystem.FloorConfigurations.HybridTimberOnSteel=5";
 }
 

@@ -2,7 +2,7 @@
 // Field numbers never change once assigned: numbers no longer in use are reserved.
 // Assemblies: Structure_oM
 syntax = "proto3";
-package bhom.structure.floor_system.floor_configurations;
+package bhom.structure.floor_system;
 
 import "bhom/options.proto";
 import "bhom/structure/floor_system/slab_reinforcement.proto";
@@ -12,7 +12,7 @@ import "google/protobuf/any.proto";
 
 // Hybrid floor configuration of a concrete slab supported on a timber frame of primary and secondary beams.
 message HybridConcreteOnTimber {
-  option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.FloorConfigurations.HybridConcreteOnTimber";
+  option (.bhom.message_info).csharp_type = "BH.oM.Structure.FloorSystem.HybridConcreteOnTimber";
   string bhom_guid = 1 [(.bhom.field_info).property = "BHoM_Guid"];
   optional string name = 2 [(.bhom.field_info).property = "Name"];
   repeated google.protobuf.Any fragments = 3 [(.bhom.field_info) = { property: "Fragments" any_of: "BH.oM.Base.IFragment" }];  // FragmentSet
