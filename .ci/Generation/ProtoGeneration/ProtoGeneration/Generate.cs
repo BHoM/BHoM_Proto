@@ -213,6 +213,17 @@ namespace ProtoGeneration
             sb.AppendLine($"Import cycles: {(result.ImportCycles.Count == 0 ? "none" : string.Join("; ", result.ImportCycles.Select(c => string.Join(" <-> ", c))))}");
             sb.AppendLine();
 
+            sb.AppendLine("## Renames carried over");
+            sb.AppendLine();
+            sb.AppendLine("Types, namespaces and properties renamed in the BHoM versioning upgrades since the previous schema keep the field numbers of their old names.");
+            sb.AppendLine();
+            if (result.Renames == null || result.Renames.Count == 0)
+                sb.AppendLine("None in this generation.");
+            else
+                foreach (string rename in result.Renames.OrderBy(r => r))
+                    sb.AppendLine($"- `{rename.Replace(" -> ", "` → `")}`");
+            sb.AppendLine();
+
             sb.AppendLine("## Properties typed as interfaces implemented in other assemblies, or set in ProtoConfig.json");
             sb.AppendLine();
             sb.AppendLine("Unions are resolved per assembly. Every other interface or abstract class used as a property type is a typed union, with a slot for each implementation in its assembly.");

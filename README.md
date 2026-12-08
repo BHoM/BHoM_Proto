@@ -41,6 +41,8 @@ A property using an excluded type is not exchanged, and a union leaves the type 
 
 Field numbers never change once published. Properties that are not exchanged, or no longer exist, keep their numbers as `reserved`, recorded with `option (.bhom.message_info).reserved_member = "<property>=<number>";`.
 
+Types, namespaces and properties renamed in the BHoM versioning upgrades (`C:\ProgramData\BHoM\Upgrades`) keep the numbers of their old names, including their slots in unions. Upgrades from the `bhom_version` of the previous `bhom.protoset` up to the current BHoM version are applied, and `GenerationReport.md` lists the renames carried over. A name that still exists as a C# type or property is never renamed.
+
 All custom options of one kind are fields of one options message (`MessageInfo`, `FieldInfo`, `EnumInfo`, `EnumValueInfo`, `SchemaInfo` in `bhom/options.proto`), attached with a single extension number, so new options never need a new number.
 
 The BHoM version the schema was generated from is only written in `bhom/options.proto`: as a header comment, and as the file option `option (.bhom.schema_info).bhom_version = "10.0";`, which is also in `bhom.protoset`. Every generated file imports `options.proto`, so the version travels with any copy of the schema, and a new BHoM release does not change every file.

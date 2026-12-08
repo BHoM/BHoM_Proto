@@ -157,6 +157,15 @@ Types that reference each other in a loop share a file, as protobuf files cannot
 
 Import cycles: none
 
+## Renames carried over
+
+Types, namespaces and properties renamed in the BHoM versioning upgrades since the previous schema keep the field numbers of their old names.
+
+- `BH.oM.Structure.FloorSystem.FloorConfigurations.HybridConcreteOnTimber` → `BH.oM.Structure.FloorSystem.HybridConcreteOnTimber`
+- `BH.oM.Structure.FloorSystem.FloorConfigurations.HybridTimberOnConcrete` → `BH.oM.Structure.FloorSystem.HybridTimberOnConcrete`
+- `BH.oM.Structure.FloorSystem.FloorConfigurations.HybridTimberOnConcreteAndTimber` → `BH.oM.Structure.FloorSystem.HybridTimberOnConcreteAndTimber`
+- `BH.oM.Structure.FloorSystem.FloorConfigurations.HybridTimberOnSteel` → `BH.oM.Structure.FloorSystem.HybridTimberOnSteel`
+
 ## Properties typed as interfaces implemented in other assemblies, or set in ProtoConfig.json
 
 Unions are resolved per assembly. Every other interface or abstract class used as a property type is a typed union, with a slot for each implementation in its assembly.
