@@ -32,6 +32,13 @@ Interfaces and abstract classes become a union message with a `oneof value` over
 - **A closed union** for the interfaces in `ClosedUnionTypes`: `IGeometry` only covers the types in Geometry_oM. Implementations in other assemblies (`RenderMesh` and `RenderPoint` in Graphics_oM) are not exchanged.
 - Otherwise, a union defined in the package that uses it, or the union of the interface itself with a `google.protobuf.Any other = 50000` slot for implementations in other assemblies (e.g. `IBHoMObject`).
 
+Some types are not generated at all, because they only make sense in C#:
+- **C# exceptions and attributes:** always left out.
+- **`ExcludedTypes` in `ProtoConfig.json`:** currently `BH.oM.Data.Collections.Table`.
+- **`ExcludedNamespaces`, including their sub-namespaces:** currently `BH.oM.Programming`.
+
+A property using an excluded type is not exchanged, and a union leaves the type out. The only properties still not exchanged are delegates (`Func<…>`) on `ComparisonFunctions` and `DiffingConfig`, and `UnitTest.Method` (a `MethodBase`).
+
 Field numbers never change once published. Properties that are not exchanged, or no longer exist, keep their numbers as `reserved`, recorded with `option (.bhom.message_info).reserved_member = "<property>=<number>";`.
 
 All custom options of one kind are fields of one options message (`MessageInfo`, `FieldInfo`, `EnumInfo`, `EnumValueInfo`, `SchemaInfo` in `bhom/options.proto`), attached with a single extension number, so new options never need a new number.

@@ -147,7 +147,11 @@ namespace ProtoGeneration
                 // Open sets of implementations, spread over many files and toolkits: exchanged as google.protobuf.Any.
                 OpenUnionTypes = new List<string> { "BH.oM.Base.IFragment", "BH.oM.Physical.Materials.IMaterialProperties", "BH.oM.Dimensional.IElementM" },
                 // Only the implementations in Geometry_oM are exchanged (not e.g. RenderMesh and RenderPoint from Graphics_oM).
-                ClosedUnionTypes = new List<string> { "BH.oM.Geometry.IGeometry" }
+                ClosedUnionTypes = new List<string> { "BH.oM.Geometry.IGeometry" },
+                // Not exchanged: Table is to be removed from the oM, and programming graphs only make sense in C#.
+                // Exceptions and attributes are never generated.
+                ExcludedTypes = new List<string> { "BH.oM.Data.Collections.Table" },
+                ExcludedNamespaces = new List<string> { "BH.oM.Programming" }
             };
         }
 

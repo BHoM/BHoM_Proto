@@ -124,6 +124,10 @@ BHoM version: 10.0 (BHoM.dll 10.0.0.0), also in `bhom/options.proto` as the `sch
 | `bhom.structure.section_properties` | `bhom/structure/section_properties` | 14 | 14 | Structure_oM |
 | `bhom.structure.section_properties.reinforcement` | `bhom/structure/section_properties/reinforcement` | 1 | 1 | Structure_oM |
 | `bhom.structure.surface_properties` | `bhom/structure/surface_properties` | 21 | 22 | Structure_oM |
+| `bhom.test` | `bhom/test` | 2 | 3 | Test_oM |
+| `bhom.test.adapter` | `bhom/test/adapter` | 1 | 1 | Test_oM |
+| `bhom.test.results` | `bhom/test/results` | 7 | 7 | Test_oM |
+| `bhom.test.unit_tests` | `bhom/test/unit_tests` | 2 | 2 | Test_oM |
 | `bhom.verification` | `bhom/verification` | 3 | 3 | Verification_oM |
 | `bhom.verification.conditions` | `bhom/verification/conditions` | 12 | 15 | Verification_oM |
 | `bhom.verification.extraction` | `bhom/verification/extraction` | 2 | 2 | Verification_oM |
@@ -147,6 +151,7 @@ Types that reference each other in a loop share a file, as protobuf files cannot
 | `bhom/spatial/shape_profiles/profile.proto` | `bhom.spatial.shape_profiles` | `IProfile`, `TaperedProfile`, `DoubleToIProfileEntry` |
 | `bhom/structure/loads/case.proto` | `bhom.structure.loads` | `ICase`, `LoadCombination`, `TupleOfDoubleAndICase` |
 | `bhom/structure/surface_properties/surface_property.proto` | `bhom.structure.surface_properties` | `ISurfaceProperty`, `ToppedSlab` |
+| `bhom/test/test_information.proto` | `bhom.test` | `ITestInformation`, `TestResult` |
 | `bhom/verification/conditions/condition.proto` | `bhom.verification.conditions` | `ICondition`, `LogicalAndCondition`, `LogicalNotCondition`, `LogicalOrCondition` |
 | `bhom/verification/reporting/condition_reporting_config.proto` | `bhom.verification.reporting` | `IConditionReportingConfig`, `LogicalCollectionConditionReportingConfig`, `SingleLogicalConditionReportingConfig`, `IConditionToIConditionReportingConfigEntry` |
 | `bhom/verification/results/condition_result.proto` | `bhom.verification.results` | `IConditionResult`, `LogicalCollectionConditionResult`, `SingleLogicalConditionResult` |
@@ -168,9 +173,9 @@ Unions are resolved per assembly. Every other interface or abstract class used a
 - `BH.oM.Base.IBHoMObject`: Dataset.Data, Graph.Entities, ShortestPathResult.EntitiesVisited, ShortestPathResult.Path
 - `BH.oM.Data.Requests.IRequest`: BatchRequest.Requests, LogicalAndRequest.Requests, LogicalNotRequest.Request, LogicalOrRequest.Requests
 
-### Any (491)
+### Any (493)
 
-- `BH.oM.Base.IFragment`: AbioticDepletionFossilResourcesMetric.Fragments, AbioticDepletionMineralsAndMetalsMetric.Fragments, AcidificationMetric.Fragments, Acoustics.Fragments, ActivityArea.Fragments, Adam.Fragments, AirHandlingUnit.Fragments, AirHandlingUnitBase.Fragments, AirTerminal.Fragments, Aluminium.Fragments, AluminiumSection.Fragments, AnalysisGrid.Fragments, ... (467 in total)
+- `BH.oM.Base.IFragment`: AbioticDepletionFossilResourcesMetric.Fragments, AbioticDepletionMineralsAndMetalsMetric.Fragments, AcidificationMetric.Fragments, Acoustics.Fragments, ActivityArea.Fragments, Adam.Fragments, AirHandlingUnit.Fragments, AirHandlingUnitBase.Fragments, AirTerminal.Fragments, Aluminium.Fragments, AluminiumSection.Fragments, AnalysisGrid.Fragments, ... (469 in total)
 - `BH.oM.Dimensional.IElementM`: ProjectLifeCycleAssessment.Elements
 - `BH.oM.Physical.Materials.IMaterialProperties`: Material.Properties
 

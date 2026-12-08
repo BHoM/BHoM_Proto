@@ -21,7 +21,7 @@ message DiffingConfig {
   bool include_unchanged_objects = 12 [(.bhom.field_info).property = "IncludeUnchangedObjects"];
   // By default, duplicate IDs are not allowed and Diffing will not consider them. If you want to be able to specify duplicate IDs, set this to true.
   bool allow_duplicate_i_ds = 13 [(.bhom.field_info).property = "AllowDuplicateIDs"];
-  // CustomObjectDifferencesComparers is not exchanged: System.Func`4[[System.Object, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Object, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[BH.oM.Base.BaseComparisonConfig, BHoM, Version=10.0.0.0, Culture=neutral, PublicKeyToken=null],[System.Collections.Generic.List`1[[BH.oM.Diffing.IPropertyDifference, Diffing_oM, Version=10.0.0.0, Culture=neutral, PublicKeyToken=null]], System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]] has no protobuf equivalent.
+  // CustomObjectDifferencesComparers is not exchanged: Func<Object, Object, BaseComparisonConfig, List<IPropertyDifference>> is a C# delegate.
   reserved 14;
   option (.bhom.message_info).reserved_member = "CustomObjectDifferencesComparers=14";
 }

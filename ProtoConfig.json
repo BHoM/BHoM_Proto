@@ -17,6 +17,12 @@
   "ClosedUnionTypes": [
     "BH.oM.Geometry.IGeometry"
   ],
+  "ExcludedTypes": [
+    "BH.oM.Data.Collections.Table"
+  ],
+  "ExcludedNamespaces": [
+    "BH.oM.Programming"
+  ],
   "ConsumerSideUnions": true,
   "_bhomVersion": "10.0"
 }

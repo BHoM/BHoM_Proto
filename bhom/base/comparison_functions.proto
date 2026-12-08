@@ -9,16 +9,16 @@ import "bhom/options.proto";
 // Additional functions that can be specified as delegates and that will be executed while determining the uniqueness of an object, i.e. when comparing and when computing the object Hash.
 message ComparisonFunctions {
   option (.bhom.message_info).csharp_type = "BH.oM.Base.ComparisonFunctions";
-  // PropertyFullNameModifier is not exchanged: System.Func`3[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Object, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]] has no protobuf equivalent.
+  // PropertyFullNameModifier is not exchanged: Func<String, Object, String> is a C# delegate.
   reserved 10;
   option (.bhom.message_info).reserved_member = "PropertyFullNameModifier=10";
-  // PropertyFullNameFilter is not exchanged: System.Func`3[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Object, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Boolean, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]] has no protobuf equivalent.
+  // PropertyFullNameFilter is not exchanged: Func<String, Object, Boolean> is a C# delegate.
   reserved 11;
   option (.bhom.message_info).reserved_member = "PropertyFullNameFilter=11";
-  // CustomDataKeyFilter is not exchanged: System.Func`3[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Object, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Boolean, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]] has no protobuf equivalent.
+  // CustomDataKeyFilter is not exchanged: Func<String, Object, Boolean> is a C# delegate.
   reserved 12;
   option (.bhom.message_info).reserved_member = "CustomDataKeyFilter=12";
-  // PropertyDisplayNameModifier is not exchanged: System.Func`3[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Object, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]] has no protobuf equivalent.
+  // PropertyDisplayNameModifier is not exchanged: Func<String, Object, String> is a C# delegate.
   reserved 13;
   option (.bhom.message_info).reserved_member = "PropertyDisplayNameModifier=13";
 }
