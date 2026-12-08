@@ -5,7 +5,6 @@ syntax = "proto3";
 package bhom.analytical.graph;
 
 import "bhom/base/i_bhom_object.proto";
-import "bhom/options.proto";
 
 // ---- Helper wrappers (protobuf cannot nest 'repeated' directly) ----
 

@@ -5,7 +5,6 @@ syntax = "proto3";
 package bhom.life_cycle_assessment.material_fragments;
 
 import "bhom/life_cycle_assessment/metric_type.proto";
-import "bhom/options.proto";
 
 // ---- Helper wrappers (protobuf cannot nest 'repeated' directly) ----
 

@@ -5,7 +5,6 @@ syntax = "proto3";
 package bhom.acoustic;
 
 import "bhom/acoustic/frequency.proto";
-import "bhom/options.proto";
 
 // ---- Helper wrappers (protobuf cannot nest 'repeated' directly) ----
 

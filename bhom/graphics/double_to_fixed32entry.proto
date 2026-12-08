@@ -4,8 +4,6 @@
 syntax = "proto3";
 package bhom.graphics;
 
-import "bhom/options.proto";
-
 // ---- Helper wrappers (protobuf cannot nest 'repeated' directly) ----
 
 message DoubleToFixed32Entry {
