@@ -119,6 +119,40 @@ namespace BH.Test.Proto
         }
 
         /***************************************************/
+
+        [Test]
+        [Description("Checks that a dictionary whose values are two-dimensional arrays, Speaker.Directivity, keeps its keys and matrices through a round trip, with the compiled and the reference writer and reader.")]
+        public void DictionaryOfMatricesRoundTrip()
+        {
+            Type speakerType = MessageTypes().Single(t => t.FullName == "BH.oM.Acoustic.Speaker");
+            PropertyInfo directivity = speakerType.GetProperty("Directivity");
+            Type frequencyType = directivity.PropertyType.GetGenericArguments()[0];
+
+            // Two frequencies with matrices of different shapes, including values that are easy to lose.
+            Dictionary<object, double[,]> expected = new Dictionary<object, double[,]>
+            {
+                { Enum.GetValues(frequencyType).GetValue(1), new double[,] { { 1, 2, 3 }, { 4, 5, 6 } } },
+                { Enum.GetValues(frequencyType).GetValue(2), new double[,] { { -0.0, double.NaN }, { double.PositiveInfinity, 0.5 }, { 7, 8 } } },
+            };
+
+            IObject original = (IObject)Activator.CreateInstance(speakerType);
+            System.Collections.IDictionary values = (System.Collections.IDictionary)directivity.GetValue(original);
+            foreach (KeyValuePair<object, double[,]> kvp in expected)
+                values.Add(kvp.Key, kvp.Value);
+
+            byte[] bytes = original.ToProtobuf(SchemaFile);
+            Assert.That(bytes, Is.EqualTo(original.ToProtobufReflection(SchemaFile)), "The compiled and reference writers differ.");
+
+            foreach ((string reader, IObject result) in new[] { ("Compiled reader", bytes.FromProtobuf(speakerType, SchemaFile)), ("Reference reader", bytes.FromProtobufReflection(speakerType, SchemaFile)) })
+            {
+                System.Collections.IDictionary read = (System.Collections.IDictionary)directivity.GetValue(result);
+                Assert.That(read.Count, Is.EqualTo(expected.Count), reader);
+                foreach (KeyValuePair<object, double[,]> kvp in expected)
+                    Assert.That(read[kvp.Key], Is.EqualTo(kvp.Value), $"{reader}: matrix of {kvp.Key}.");
+            }
+        }
+
+        /***************************************************/
         /**** Test Methods - Compiled writer            ****/
         /***************************************************/
 

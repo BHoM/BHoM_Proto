@@ -9,7 +9,7 @@ BHoM version: 10.0 (BHoM.dll 10.0.0.0), also in `bhom/options.proto` as the `sch
 | Package | Folder | Files | Messages and enums | Assemblies |
 |---|---|---|---|---|
 | `bhom` | `bhom` | 1 | 5 |  |
-| `bhom.acoustic` | `bhom/acoustic` | 11 | 11 | Acoustic_oM |
+| `bhom.acoustic` | `bhom/acoustic` | 13 | 13 | Acoustic_oM |
 | `bhom.aec_deltas` | `bhom/aec_deltas` | 1 | 1 | Diffing_oM |
 | `bhom.analytical.elements` | `bhom/analytical/elements` | 1 | 1 | Analytical_oM |
 | `bhom.analytical.fragments` | `bhom/analytical/fragments` | 4 | 4 | Analytical_oM |
@@ -31,7 +31,7 @@ BHoM version: 10.0 (BHoM.dll 10.0.0.0), also in `bhom/options.proto` as the `sch
 | `bhom.classification.project` | `bhom/classification/project` | 6 | 6 | Classification_oM |
 | `bhom.classification.structure` | `bhom/classification/structure` | 7 | 7 | Classification_oM |
 | `bhom.data` | `bhom/data` | 1 | 1 | Data_oM |
-| `bhom.data.collections` | `bhom/data/collections` | 4 | 4 | Data_oM |
+| `bhom.data.collections` | `bhom/data/collections` | 3 | 3 | Data_oM |
 | `bhom.data.library` | `bhom/data/library` | 4 | 4 | Data_oM |
 | `bhom.data.requests` | `bhom/data/requests` | 4 | 8 | Data_oM |
 | `bhom.deep_learning` | `bhom/deep_learning` | 7 | 7 | Data_oM, DeepLearning_oM |
@@ -102,7 +102,6 @@ BHoM version: 10.0 (BHoM.dll 10.0.0.0), also in `bhom/options.proto` as the `sch
 | `bhom.physical.reinforcement` | `bhom/physical/reinforcement` | 6 | 6 | Physical_oM |
 | `bhom.physical.reinforcement.bs8666` | `bhom/physical/reinforcement/bs8666` | 36 | 36 | Physical_oM |
 | `bhom.planning` | `bhom/planning` | 10 | 10 | Planning_oM |
-| `bhom.programming` | `bhom/programming` | 14 | 18 | Programming_oM |
 | `bhom.search` | `bhom/search` | 1 | 1 | Search_oM |
 | `bhom.security.elements` | `bhom/security/elements` | 1 | 1 | Security_oM |
 | `bhom.security.enums` | `bhom/security/enums` | 2 | 2 | Security_oM |
@@ -125,10 +124,6 @@ BHoM version: 10.0 (BHoM.dll 10.0.0.0), also in `bhom/options.proto` as the `sch
 | `bhom.structure.section_properties` | `bhom/structure/section_properties` | 14 | 14 | Structure_oM |
 | `bhom.structure.section_properties.reinforcement` | `bhom/structure/section_properties/reinforcement` | 1 | 1 | Structure_oM |
 | `bhom.structure.surface_properties` | `bhom/structure/surface_properties` | 21 | 22 | Structure_oM |
-| `bhom.test` | `bhom/test` | 2 | 3 | Test_oM |
-| `bhom.test.adapter` | `bhom/test/adapter` | 1 | 1 | Test_oM |
-| `bhom.test.results` | `bhom/test/results` | 7 | 7 | Test_oM |
-| `bhom.test.unit_tests` | `bhom/test/unit_tests` | 2 | 2 | Test_oM |
 | `bhom.verification` | `bhom/verification` | 3 | 3 | Verification_oM |
 | `bhom.verification.conditions` | `bhom/verification/conditions` | 12 | 15 | Verification_oM |
 | `bhom.verification.extraction` | `bhom/verification/extraction` | 2 | 2 | Verification_oM |
@@ -136,7 +131,7 @@ BHoM version: 10.0 (BHoM.dll 10.0.0.0), also in `bhom/options.proto` as the `sch
 | `bhom.verification.requirements` | `bhom/verification/requirements` | 2 | 2 | Verification_oM |
 | `bhom.verification.results` | `bhom/verification/results` | 7 | 9 | Verification_oM |
 | `bhom.verification.specifications` | `bhom/verification/specifications` | 1 | 1 | Verification_oM |
-| `bhom.versioning` | `bhom/versioning` | 2 | 2 | Versioning_oM |
+| `bhom.versioning` | `bhom/versioning` | 1 | 1 | Versioning_oM |
 
 ## Files holding more than one type
 
@@ -149,11 +144,9 @@ Types that reference each other in a loop share a file, as protobuf files cannot
 | `bhom/geometry/curve.proto` | `bhom.geometry` | `BoundaryCurve`, `ICurve`, `PolyCurve` |
 | `bhom/geometry/geometry.proto` | `bhom.geometry` | `CompositeGeometry`, `IGeometry` |
 | `bhom/geometry/surface.proto` | `bhom.geometry` | `ISurface`, `PolySurface` |
-| `bhom/programming/node.proto` | `bhom.programming` | `BlockNode`, `ClusterContent`, `ClusterNode`, `INode`, `LoopNode` |
 | `bhom/spatial/shape_profiles/profile.proto` | `bhom.spatial.shape_profiles` | `IProfile`, `TaperedProfile`, `DoubleToIProfileEntry` |
 | `bhom/structure/loads/case.proto` | `bhom.structure.loads` | `ICase`, `LoadCombination`, `TupleOfDoubleAndICase` |
 | `bhom/structure/surface_properties/surface_property.proto` | `bhom.structure.surface_properties` | `ISurfaceProperty`, `ToppedSlab` |
-| `bhom/test/test_information.proto` | `bhom.test` | `ITestInformation`, `TestResult` |
 | `bhom/verification/conditions/condition.proto` | `bhom.verification.conditions` | `ICondition`, `LogicalAndCondition`, `LogicalNotCondition`, `LogicalOrCondition` |
 | `bhom/verification/reporting/condition_reporting_config.proto` | `bhom.verification.reporting` | `IConditionReportingConfig`, `LogicalCollectionConditionReportingConfig`, `SingleLogicalConditionReportingConfig`, `IConditionToIConditionReportingConfigEntry` |
 | `bhom/verification/results/condition_result.proto` | `bhom.verification.results` | `IConditionResult`, `LogicalCollectionConditionResult`, `SingleLogicalConditionResult` |
@@ -175,9 +168,9 @@ Unions are resolved per assembly. Every other interface or abstract class used a
 - `BH.oM.Base.IBHoMObject`: Dataset.Data, Graph.Entities, ShortestPathResult.EntitiesVisited, ShortestPathResult.Path
 - `BH.oM.Data.Requests.IRequest`: BatchRequest.Requests, LogicalAndRequest.Requests, LogicalNotRequest.Request, LogicalOrRequest.Requests
 
-### Any (511)
+### Any (491)
 
-- `BH.oM.Base.IFragment`: AbioticDepletionFossilResourcesMetric.Fragments, AbioticDepletionMineralsAndMetalsMetric.Fragments, AcidificationMetric.Fragments, Acoustics.Fragments, ActivityArea.Fragments, Adam.Fragments, AirHandlingUnit.Fragments, AirHandlingUnitBase.Fragments, AirTerminal.Fragments, Aluminium.Fragments, AluminiumSection.Fragments, AnalysisGrid.Fragments, ... (487 in total)
+- `BH.oM.Base.IFragment`: AbioticDepletionFossilResourcesMetric.Fragments, AbioticDepletionMineralsAndMetalsMetric.Fragments, AcidificationMetric.Fragments, Acoustics.Fragments, ActivityArea.Fragments, Adam.Fragments, AirHandlingUnit.Fragments, AirHandlingUnitBase.Fragments, AirTerminal.Fragments, Aluminium.Fragments, AluminiumSection.Fragments, AnalysisGrid.Fragments, ... (467 in total)
 - `BH.oM.Dimensional.IElementM`: ProjectLifeCycleAssessment.Elements
 - `BH.oM.Physical.Materials.IMaterialProperties`: Material.Properties
 

@@ -5,6 +5,7 @@ syntax = "proto3";
 package bhom.acoustic;
 
 import "bhom/acoustic/frequency_to_double_entry.proto";
+import "bhom/acoustic/frequency_to_list_of_list_of_double_entry.proto";
 import "bhom/geometry/point.proto";
 import "bhom/geometry/vector.proto";
 import "bhom/options.proto";
@@ -23,8 +24,6 @@ message Speaker {
   optional string category = 13 [(.bhom.field_info).property = "Category"];
   int32 speaker_id = 14 [(.bhom.field_info).property = "SpeakerID"];
   repeated .bhom.acoustic.FrequencyToDoubleEntry gains = 15 [(.bhom.field_info).property = "Gains"];
-  // Directivity is not exchanged: System.Double[] has no protobuf equivalent.
-  reserved 16;
-  option (.bhom.message_info).reserved_member = "Directivity=16";
+  repeated .bhom.acoustic.FrequencyToListOfListOfDoubleEntry directivity = 16 [(.bhom.field_info).property = "Directivity"];
 }
 
