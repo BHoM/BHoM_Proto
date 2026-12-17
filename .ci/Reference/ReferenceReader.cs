@@ -80,7 +80,7 @@ namespace BH.Test.Proto
 
         private static object ReadMessage(byte[] bytes, Type type, MessageDescriptor message, ProtoSchema schema)
         {
-            Dictionary<string, PropertyInfo> properties = ReferenceTypes.PropertiesByName(type);
+            Dictionary<string, PropertyInfo> properties = Engine.Adapters.Protobuf.Query.ProtoPropertiesByName(type);
             Dictionary<int, (FieldDescriptor Field, PropertyInfo Property)> fields = schema.PropertyFields(message)
                 .Where(kvp => properties.ContainsKey(kvp.Key))
                 .ToDictionary(kvp => kvp.Value.FieldNumber, kvp => (kvp.Value, properties[kvp.Key]));
@@ -130,14 +130,14 @@ namespace BH.Test.Proto
 
         private static bool IsRepeated(Type type)
         {
-            return type.FullName == ReferenceTypes.FragmentSetName || ReferenceTypes.IsDictionary(type, out _, out _) || ReferenceTypes.IsCollection(type, out _);
+            return type.FullName == oM.Adapters.Protobuf.Constants.FragmentSetName || Engine.Adapters.Protobuf.Query.IsDictionary(type, out _, out _) || Engine.Adapters.Protobuf.Query.IsCollection(type, out _);
         }
 
         /***************************************************/
 
         private static void ReadRepeated(CodedInputStream input, WireFormat.WireType wireType, FieldDescriptor field, Type type, ProtoSchema schema, List<object> items)
         {
-            if (type.FullName == ReferenceTypes.FragmentSetName)
+            if (type.FullName == oM.Adapters.Protobuf.Constants.FragmentSetName)
             {
                 object fragment = ReadUnion(input.ReadBytes().ToByteArray(), field.MessageType, schema, typeof(IFragment));
                 if (fragment != null)
@@ -145,7 +145,7 @@ namespace BH.Test.Proto
                 return;
             }
 
-            if (ReferenceTypes.IsDictionary(type, out Type keyType, out Type valueType))
+            if (Engine.Adapters.Protobuf.Query.IsDictionary(type, out Type keyType, out Type valueType))
             {
                 FieldDescriptor keyField = field.MessageType.FindFieldByNumber(1);
                 FieldDescriptor valueField = field.MessageType.FindFieldByNumber(2);
@@ -180,8 +180,8 @@ namespace BH.Test.Proto
                 return;
             }
 
-            ReferenceTypes.IsCollection(type, out Type itemType);
-            if (ReferenceTypes.IsCollection(itemType, out _))
+            Engine.Adapters.Protobuf.Query.IsCollection(type, out Type itemType);
+            if (Engine.Adapters.Protobuf.Query.IsCollection(itemType, out _))
             {
                 // Nested collection, wrapped in a message { repeated items = 1; }.
                 FieldDescriptor innerField = field.MessageType.FindFieldByNumber(1);
@@ -199,7 +199,7 @@ namespace BH.Test.Proto
                 return;
             }
 
-            if (wireType == WireFormat.WireType.LengthDelimited && ReferenceTypes.IsPackable(itemType))
+            if (wireType == WireFormat.WireType.LengthDelimited && Engine.Adapters.Protobuf.Query.IsPackable(itemType))
             {
                 // Packed repeated scalars: the default encoding of other protobuf writers.
                 CodedInputStream packed = new CodedInputStream(input.ReadBytes().ToByteArray());
@@ -220,13 +220,13 @@ namespace BH.Test.Proto
         {
             type = Nullable.GetUnderlyingType(type) ?? type;
 
-            if (ReferenceTypes.IsAnyValue(type))
+            if (Engine.Adapters.Protobuf.Query.IsAnyValue(type))
                 return ReadAny(input.ReadBytes().ToByteArray(), schema, type);
 
             if (TryReadScalar(input, type, out object value))
                 return value;
 
-            if (ReferenceTypes.IsTuple(type))
+            if (Engine.Adapters.Protobuf.Query.IsTuple(type))
                 return ReadTuple(input.ReadBytes().ToByteArray(), field.MessageType, type, schema);
 
             if (field == null || field.FieldType != FieldType.Message)
@@ -269,9 +269,9 @@ namespace BH.Test.Proto
             else if (type == typeof(DateTime)) value = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddTicks(ReadSecondsAndNanos(input.ReadBytes().ToByteArray()));
             else if (type == typeof(DateTimeOffset)) value = new DateTimeOffset(new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc).AddTicks(ReadSecondsAndNanos(input.ReadBytes().ToByteArray())));
             else if (type == typeof(TimeSpan)) value = new TimeSpan(ReadSecondsAndNanos(input.ReadBytes().ToByteArray()));
-            else if (type == typeof(Type)) value = ReferenceTypes.ResolveType(input.ReadString());
+            else if (type == typeof(Type)) { string name = input.ReadString(); value = name.Length > 0 ? Engine.Base.Create.Type(name, true, true) : null; }
             else if (type.FullName == "System.Drawing.Color") value = type.GetMethod("FromArgb", new[] { typeof(int) }).Invoke(null, new object[] { unchecked((int)input.ReadFixed32()) });
-            else if (type.IsEnum && ReferenceTypes.IsOmType(type)) value = Enum.ToObject(type, input.ReadEnum());
+            else if (type.IsEnum && Engine.Base.Query.IsOmNamespace(type.Namespace)) value = Enum.ToObject(type, input.ReadEnum());
             else if (type.IsEnum)
             {
                 string name = input.ReadString();
@@ -627,7 +627,7 @@ namespace BH.Test.Proto
             if (type.IsValueType)
                 return false; // Other structs, e.g. System.Drawing.Color: keep the C# default.
 
-            if (type.FullName == ReferenceTypes.FragmentSetName || ReferenceTypes.IsDictionary(type, out _, out _) || ReferenceTypes.IsCollection(type, out _))
+            if (type.FullName == oM.Adapters.Protobuf.Constants.FragmentSetName || Engine.Adapters.Protobuf.Query.IsDictionary(type, out _, out _) || Engine.Adapters.Protobuf.Query.IsCollection(type, out _))
             {
                 value = ToCollection(type, new List<object>());
                 return true;
@@ -640,7 +640,7 @@ namespace BH.Test.Proto
 
         private static object ToCollection(Type type, List<object> items)
         {
-            if (type.FullName == ReferenceTypes.FragmentSetName)
+            if (type.FullName == oM.Adapters.Protobuf.Constants.FragmentSetName)
             {
                 // A FragmentSet holds one fragment per type: a later fragment of the same type replaces the earlier one.
                 FragmentSet fragments = new FragmentSet();
@@ -656,7 +656,7 @@ namespace BH.Test.Proto
                 return fragments;
             }
 
-            if (ReferenceTypes.IsDictionary(type, out Type keyType, out Type valueType))
+            if (Engine.Adapters.Protobuf.Query.IsDictionary(type, out Type keyType, out Type valueType))
             {
                 Type dictionaryType = typeof(Dictionary<,>).MakeGenericType(keyType, valueType);
                 IDictionary dictionary = (IDictionary)Activator.CreateInstance(type.IsInterface || type.IsAbstract || type.GetConstructor(Type.EmptyTypes) == null ? dictionaryType : type);
@@ -675,8 +675,8 @@ namespace BH.Test.Proto
                 return fromDictionary?.Invoke(new object[] { dictionary });
             }
 
-            ReferenceTypes.IsCollection(type, out Type itemType);
-            if (ReferenceTypes.IsTwoDimensionalArray(type))
+            Engine.Adapters.Protobuf.Query.IsCollection(type, out Type itemType);
+            if (Engine.Adapters.Protobuf.Query.IsTwoDimensionalArray(type))
             {
                 List<Array> rows = items.OfType<Array>().ToList();
                 Array matrix = Array.CreateInstance(type.GetElementType(), rows.Count, rows.Count == 0 ? 0 : rows.Max(r => r.Length));

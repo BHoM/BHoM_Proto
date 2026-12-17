@@ -26,6 +26,9 @@ using BH.Engine.Adapters.Protobuf;
 using BH.Engine.Base;
 using BH.oM.Adapters.Protobuf;
 using BH.oM.Base;
+using Google.Protobuf;
+using Google.Protobuf.Reflection;
+using BH.Engine.Adapters.Protobuf.Objects;
 
 namespace BH.Test.Proto
 {
@@ -186,6 +189,24 @@ namespace BH.Test.Proto
         }
 
         /***************************************************/
+
+        [TestCaseSource(nameof(MessageTypes))]
+        [Description("Checks that every field the compiled writer writes, nested messages included, has the wire type of the field type declared in the schema. " +
+            "The generator declares the scalar fields with Query.ProtoScalarType while the codecs list their own encodings, so this keeps the two aligned; the round trips then hold the reader to the same encoding.")]
+        public void WireTypesMatchSchema(Type type)
+        {
+            IObject original = Dummy(type);
+
+            BH.Engine.Base.Compute.ClearCurrentEvents();
+            byte[] bytes = original.ToProtobuf(SchemaFile);
+            Assume.That(bytes, Is.Not.Null, $"Could not write {type.Name} to protobuf. {Events()}");
+
+            List<string> mismatches = new List<string>();
+            CheckWireTypes(bytes, ProtoSchema.Find(type, SchemaFile).MessageOf(type), mismatches);
+            Assert.That(mismatches, Is.Empty, $"{type.Name} has fields written with another wire type than declared:\n{string.Join("\n", mismatches.Distinct())}");
+        }
+
+        /***************************************************/
         /**** Test Data                                 ****/
         /***************************************************/
 
@@ -193,7 +214,7 @@ namespace BH.Test.Proto
         {
             LoadAssemblies();
             return BH.Engine.Adapters.Protobuf.Query.TypesInSchema(SchemaFile)
-                .Select(ResolveType)
+                .Select(name => BH.Engine.Base.Create.Type(name, true, true))
                 .Where(t => t != null && t.IsClass && !t.IsAbstract && typeof(IObject).IsAssignableFrom(t));
         }
 
@@ -321,6 +342,70 @@ namespace BH.Test.Proto
         }
 
         /***************************************************/
+        /**** Private Helpers - Wire types              ****/
+        /***************************************************/
+
+        // Walks the fields of an encoded message, and of the messages nested in it, against their descriptors.
+        private static void CheckWireTypes(byte[] bytes, MessageDescriptor message, List<string> mismatches)
+        {
+            CodedInputStream input = new CodedInputStream(bytes);
+            uint tag;
+            while ((tag = input.ReadTag()) != 0)
+            {
+                int number = WireFormat.GetTagFieldNumber(tag);
+                WireFormat.WireType wireType = WireFormat.GetTagWireType(tag);
+                FieldDescriptor field = message.FindFieldByNumber(number);
+                if (field == null)
+                {
+                    mismatches.Add($"{message.FullName}: field {number} is not in the schema.");
+                    input.SkipLastField();
+                    continue;
+                }
+
+                // Repeated numbers, bools and enums can be packed into one length-delimited field.
+                bool packed = field.IsRepeated && wireType == WireFormat.WireType.LengthDelimited;
+                if (wireType != WireTypeOf(field.FieldType) && !packed)
+                {
+                    mismatches.Add($"{field.FullName} is declared {field.FieldType} but was written as {wireType}.");
+                    input.SkipLastField();
+                }
+                else if (field.FieldType == FieldType.Message)
+                {
+                    CheckWireTypes(input.ReadBytes().ToByteArray(), field.MessageType, mismatches);
+                }
+                else
+                {
+                    input.SkipLastField();
+                }
+            }
+        }
+
+        /***************************************************/
+
+        private static WireFormat.WireType WireTypeOf(FieldType fieldType)
+        {
+            switch (fieldType)
+            {
+                case FieldType.Double:
+                case FieldType.Fixed64:
+                case FieldType.SFixed64:
+                    return WireFormat.WireType.Fixed64;
+                case FieldType.Float:
+                case FieldType.Fixed32:
+                case FieldType.SFixed32:
+                    return WireFormat.WireType.Fixed32;
+                case FieldType.String:
+                case FieldType.Bytes:
+                case FieldType.Message:
+                    return WireFormat.WireType.LengthDelimited;
+                case FieldType.Group:
+                    return WireFormat.WireType.StartGroup;
+                default:
+                    return WireFormat.WireType.Varint;
+            }
+        }
+
+        /***************************************************/
         /**** Private Helpers - Schema                  ****/
         /***************************************************/
 
@@ -334,7 +419,7 @@ namespace BH.Test.Proto
 
         // Properties not part of the exchange, e.g. Fragments, across all types of the schema.
         private static IEnumerable<string> NotExchanged => m_NotExchanged ??= TypesInSchema
-            .Select(ResolveType)
+            .Select(name => BH.Engine.Base.Create.Type(name, true, true))
             .Where(t => t != null)
             .SelectMany(t => t.NotExchangedProperties(SchemaFile))
             .Distinct()
@@ -403,19 +488,6 @@ namespace BH.Test.Proto
                     // Assemblies that cannot be loaded in this runtime are out of scope.
                 }
             }
-        }
-
-        /***************************************************/
-
-        private static Type ResolveType(string fullName)
-        {
-            foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
-            {
-                Type type = assembly.GetType(fullName, false);
-                if (type != null)
-                    return type;
-            }
-            return null;
         }
 
         /***************************************************/

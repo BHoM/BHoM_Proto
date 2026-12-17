@@ -61,7 +61,7 @@ namespace BH.Test.Proto
 
         private static byte[] WriteMessage(object obj, Type type, MessageDescriptor message, ProtoSchema schema)
         {
-            Dictionary<string, PropertyInfo> properties = ReferenceTypes.PropertiesByName(type);
+            Dictionary<string, PropertyInfo> properties = Engine.Adapters.Protobuf.Query.ProtoPropertiesByName(type);
             return Encode(output =>
             {
                 foreach (KeyValuePair<string, FieldDescriptor> kvp in schema.PropertyFields(message))
@@ -90,7 +90,7 @@ namespace BH.Test.Proto
                 force = true;
             }
 
-            if (type.FullName == ReferenceTypes.FragmentSetName)
+            if (type.FullName == oM.Adapters.Protobuf.Constants.FragmentSetName)
             {
                 foreach (object fragment in (IEnumerable)value)
                 {
@@ -100,7 +100,7 @@ namespace BH.Test.Proto
                 return;
             }
 
-            if (ReferenceTypes.IsTwoDimensionalArray(type))
+            if (Engine.Adapters.Protobuf.Query.IsTwoDimensionalArray(type))
             {
                 // Written as rows, each wrapped in a message { repeated items = 1; }.
                 FieldDescriptor items = field.MessageType.FindFieldByNumber(1);
@@ -115,7 +115,7 @@ namespace BH.Test.Proto
                 return;
             }
 
-            if (ReferenceTypes.IsDictionary(type, out Type keyType, out Type valueType))
+            if (Engine.Adapters.Protobuf.Query.IsDictionary(type, out Type keyType, out Type valueType))
             {
                 // Both map<,> entries and the key/value wrapper messages are messages {1: key, 2: value}.
                 FieldDescriptor keyField = field.MessageType.FindFieldByNumber(1);
@@ -131,10 +131,10 @@ namespace BH.Test.Proto
                 return;
             }
 
-            if (ReferenceTypes.IsCollection(type, out Type itemType))
+            if (Engine.Adapters.Protobuf.Query.IsCollection(type, out Type itemType))
             {
-                bool nested = ReferenceTypes.IsCollection(itemType, out _);
-                if (!nested && ReferenceTypes.IsPacked(field) && ReferenceTypes.IsPackable(itemType) && Nullable.GetUnderlyingType(itemType) == null)
+                bool nested = Engine.Adapters.Protobuf.Query.IsCollection(itemType, out _);
+                if (!nested && Engine.Adapters.Protobuf.Query.IsPacked(field) && Engine.Adapters.Protobuf.Query.IsPackable(itemType) && Nullable.GetUnderlyingType(itemType) == null)
                 {
                     // proto3 packs repeated numbers, bools and enums: one field holding all the values without their tags.
                     // Collections of nullable values are written one by one, null items left out.
@@ -170,13 +170,13 @@ namespace BH.Test.Proto
 
         private static void WriteSingle(CodedOutputStream output, FieldDescriptor field, Type type, object value, ProtoSchema schema, bool force)
         {
-            if (ReferenceTypes.IsAnyValue(type))
+            if (Engine.Adapters.Protobuf.Query.IsAnyValue(type))
             {
                 WriteBytes(output, field.FieldNumber, WriteAny(value, schema));
                 return;
             }
 
-            if (ReferenceTypes.IsTuple(type))
+            if (Engine.Adapters.Protobuf.Query.IsTuple(type))
             {
                 Type[] itemTypes = type.GetGenericArguments();
                 WriteBytes(output, field.FieldNumber, Encode(inner =>
@@ -315,7 +315,7 @@ namespace BH.Test.Proto
 
             if (type.IsEnum)
             {
-                if (ReferenceTypes.IsOmType(type))
+                if (Engine.Base.Query.IsOmNamespace(type.Namespace))
                 {
                     int e = System.Convert.ToInt32(value);
                     if (force || e != 0)
@@ -348,7 +348,7 @@ namespace BH.Test.Proto
             if (slot != null)
                 return Encode(output => WriteBytes(output, slot.FieldNumber, WriteMessage(value, value.GetType(), slot.MessageType, schema)));
 
-            FieldDescriptor other = union.FindFieldByNumber(ReferenceTypes.OtherFieldNumber);
+            FieldDescriptor other = union.FindFieldByNumber(oM.Adapters.Protobuf.Constants.OtherFieldNumber);
             if (other != null)
             {
                 byte[] any = WriteAny(value, schema);
@@ -413,7 +413,7 @@ namespace BH.Test.Proto
             return Encode(output =>
             {
                 output.WriteTag(1, WireFormat.WireType.LengthDelimited);
-                output.WriteString(ReferenceTypes.TypeUrlPrefix + typeName);
+                output.WriteString(oM.Adapters.Protobuf.Constants.TypeUrlPrefix + typeName);
                 // An empty value, i.e. a message with nothing set, is left out as the proto3 default, as Google's Any.Pack does.
                 if (content.Length > 0)
                     WriteBytes(output, 2, content);

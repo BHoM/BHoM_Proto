@@ -203,7 +203,7 @@ namespace BH.Benchmark.Proto
         private static List<string> NotExchanged()
         {
             return BH.Engine.Adapters.Protobuf.Query.TypesInSchema(Paths.SchemaFile)
-                .Select(ResolveType)
+                .Select(name => BH.Engine.Base.Create.Type(name, true, true))
                 .Where(t => t != null)
                 .SelectMany(t => t.NotExchangedProperties(Paths.SchemaFile))
                 .Distinct()
@@ -285,21 +285,6 @@ namespace BH.Benchmark.Proto
             }
 
             return $"Cold start ({format}): first write {write:N1} ms, first read {read:N1} ms";
-        }
-
-        /***************************************************/
-        /**** Assemblies                                ****/
-        /***************************************************/
-
-        private static Type ResolveType(string fullName)
-        {
-            foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
-            {
-                Type type = assembly.GetType(fullName, false);
-                if (type != null)
-                    return type;
-            }
-            return null;
         }
 
         /***************************************************/
