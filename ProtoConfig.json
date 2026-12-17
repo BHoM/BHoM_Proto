@@ -1,0 +1,28 @@
+{
+  "_t": "BH.oM.Adapters.Protobuf.ProtoConfig",
+  "OrganisationsToInclude": [
+    "BHoM"
+  ],
+  "RepositoriesToInclude": [
+    "BHoM/BHoM"
+  ],
+  "RootPackage": "bhom",
+  "FileGroups": [],
+  "SkippedUnionTypes": [],
+  "OpenUnionTypes": [
+    "BH.oM.Base.IFragment",
+    "BH.oM.Physical.Materials.IMaterialProperties",
+    "BH.oM.Dimensional.IElementM"
+  ],
+  "ClosedUnionTypes": [
+    "BH.oM.Geometry.IGeometry"
+  ],
+  "ExcludedTypes": [
+    "BH.oM.Data.Collections.Table"
+  ],
+  "ExcludedNamespaces": [
+    "BH.oM.Programming"
+  ],
+  "ConsumerSideUnions": true,
+  "_bhomVersion": "10.0"
+}
